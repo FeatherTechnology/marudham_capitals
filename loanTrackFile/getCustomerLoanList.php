@@ -1,17 +1,12 @@
 <?php
-session_start();
-$user_id = $_SESSION["userid"];
-include('../ajaxconfig.php');
-include('../moneyFormatIndia.php');
+include "../ajaxconfig.php";
+include "../moneyFormatIndia.php";
 
+$cus_id = $_POST['cus_id'] ?? '';
 
-if (isset($_POST['cus_id'])) {
-    $cus_id = $_POST['cus_id'];
-}
+$records = [];
 
-$records = array();
-
-$result = $connect->query("SELECT req.req_id,req.prompt_remark,req.cus_status,ii.loan_id,
+$result = $connect->query("SELECT req.req_id, req.prompt_remark, req.cus_status, ii.loan_id, 
     CASE WHEN req.cus_status >= 14 THEN ii.updated_date ELSE req.dor END AS `updated_date`,
     CASE WHEN req.cus_status >= 14 THEN ii.loan_id ELSE req.req_code END AS `code`,
     CASE WHEN req.cus_status IN (12,2,6,7) THEN vlc.loan_category WHEN req.cus_status IN (3,13,14,15,16,17,20,21,22,23,24,25) THEN alc.loan_category ELSE req.loan_category END AS loan_category,
@@ -38,7 +33,7 @@ if ($result->rowCount() > 0) {
         $cus_name = $row['cus_name'];
 
         $loan_category = $row['loan_category'] ?? '';
-        $qry = $connect->query("SELECT * FROM loan_category_creation where loan_category_creation_id = $loan_category");
+        $qry = $connect->query("SELECT loan_category_creation_name FROM loan_category_creation where loan_category_creation_id = $loan_category");
         $row1 = $qry->fetch();
         $records[$i]['loan_category'] = $row1['loan_category_creation_name'];
 
@@ -47,12 +42,12 @@ if ($result->rowCount() > 0) {
         $cus_status = $row['cus_status'];
 
         //for Charts
-        $records[$i]['chart_action'] = "<div class='dropdown'><button class='btn btn-outline-secondary'><i class='fa'>&#xf107;</i></button><div class='dropdown-content'> ";
+        $records[$i]['chart_action'] = "<div class='dropdown'><button class='btn btn-outline-secondary'><i class='fa'>&#xf107;</i></button><div class='dropdown-content'>";
 
         if ($cus_status >= 14) {
-            $records[$i]['chart_action'] .= "<a><span data-toggle='modal' data-target='.DueChart' class='due-chart' value='" . $req_id . "' data-cusid='" . $cus_id . "'> Due Chart</span></a>
-                <a><span data-toggle='modal' data-target='.PenaltyChart' class='penalty-chart' value='" . $req_id . "' data-cusid='" . $cus_id . "'> Penalty Chart</span></a>
-                <a><span data-toggle='modal' data-target='.collectionChargeChart' class='coll-charge-chart' value='" . $req_id . "' data-cusid='" . $cus_id . "'> Fine Chart</span></a>";
+            $records[$i]['chart_action'] .= "<a><span data-toggle='modal' data-target='.DueChart' class='due-chart' value='" . $req_id . "' data-cusid='" . $cus_id . "'>Due Chart</span></a>
+                <a><span data-toggle='modal' data-target='.PenaltyChart' class='penalty-chart' value='" . $req_id . "' data-cusid='" . $cus_id . "'>Penalty Chart</span></a>
+                <a><span data-toggle='modal' data-target='.collectionChargeChart' class='coll-charge-chart' value='" . $req_id . "' data-cusid='" . $cus_id . "'>Fine Chart</span></a>";
         }
 
         if ($cus_status >= 14 && $cus_status <= 20) {
@@ -64,8 +59,8 @@ if ($result->rowCount() > 0) {
         $i++;
     }
 }
-
 ?>
+
 <table class="table table-bordered" id="custLoanListTable">
     <thead>
         <th width="10%">S.No</th>
@@ -92,24 +87,8 @@ if ($result->rowCount() > 0) {
         <?php } ?>
     </tbody>
 </table>
-<input type="hidden" name="docSts" id="docSts">
 <div id="printcollection" style="display: none"></div>
 
-
-
-<style>
-    .dropdown-content {
-        color: black;
-    }
-
-    .img-show {
-        height: 150px;
-        width: 150px;
-        border-radius: 50%;
-        object-fit: cover;
-        background-color: white;
-    }
-</style>
 <script>
     //datatable initialization and other link click
     var table = $('#custLoanListTable').DataTable();

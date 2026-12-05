@@ -5237,42 +5237,25 @@ function getUserBasedLoanCategory() {
       type: "post",
       cache: false,
       success: function (response) {
-        $("#loan_category").empty();
-        $("#loan_category").append(
-          "<option value='' >Select Loan Category</option>"
-        );
+        $("#loan_category").empty().append("<option value=''>Select Loan Category</option>");
         for (var i = 0; i < response.length; i++) {
           var selected = "";
           if (loan_category_upd == "" || loan_category_upd == undefined) {
             //if update is not available, then only use on load value of loan category
-            if (
-              loan_category != undefined &&
-              loan_category != "" &&
-              loan_category == response[i]["loan_category_id"]
-            ) {
+            if (loan_category != undefined && loan_category != "" && loan_category == response[i]["loan_category_id"]) {
               selected = "selected";
               getSubCategory(response[i]["loan_category_id"]);
             }
           } else {
-            if (
-              loan_category_upd != undefined &&
-              loan_category_upd != "" &&
-              loan_category_upd == response[i]["loan_category_id"]
-            ) {
+            if (loan_category_upd != undefined && loan_category_upd != "" && loan_category_upd == response[i]["loan_category_id"]) {
               selected = "selected";
               getSubCategory(response[i]["loan_category_id"]);
             }
           }
 
-          $("#loan_category").append(
-            "<option value='" +
-            response[i]["loan_category_id"] +
-            "' " +
-            selected +
-            " >" +
-            response[i]["loan_category_name"] +
-            " </option>"
-          );
+          let disabled = (response[i]["loan_category_status"] == "1") ? "disabled" : "";
+
+          $("#loan_category").append(`<option value='${response[i]["loan_category_id"]}' ${selected} ${disabled} >${response[i]["loan_category_name"]}</option>`);
         }
         resolve();
       },
@@ -6669,6 +6652,7 @@ function loan_calc_validation() {
   var collection_method = $("#collection_method").val();
   var Communitcation_to_cus = $("#Communitcation_to_cus").val();
   var verification_location = $("#verification_location").val();
+  var agent_name = $("#agent_name").val();
   var validation = true;
 
   var responsible = $("#loan_responsible").val();
@@ -6729,6 +6713,19 @@ function loan_calc_validation() {
     });
     event.preventDefault();
     validation = false;
+  }
+  
+  const agentSelected = agent_name !== "";
+  const specialCategories = ['1', '2', '4'];
+  const categorySelected = loan_category !== "";
+  const isSpecialCategory = specialCategories.includes(String(loan_category));
+
+  if ((agentSelected && (!categorySelected || !isSpecialCategory)) || (!agentSelected && (!categorySelected || isSpecialCategory))) {
+    $("#loancatCheck").show();
+    event.preventDefault();
+    validation = false;
+  } else {
+    $("#loancatCheck").hide();
   }
 
   if (loan_category == "") {

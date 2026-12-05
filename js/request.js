@@ -1070,6 +1070,8 @@ function validation(event) {
         } else {
             $('#agentCheck').hide();
         }
+    }else{
+        $('#agent, #ag_id_upd, #responsible').val(''); //if loan category changed then need to empty agent value.
     }
 
     if (!cus_id) {
