@@ -1,12 +1,3 @@
-const personMultiselect = new Choices('#verification_person', {
-    removeItemButton: true,
-    noChoicesText: null,
-    placeholder: true,
-    placeholderValue: 'Select Verification Person',
-    allowHTML: true
-});
-personMultiselect.disable();// to disable verficiation person dropdown
-
 $(document).ready(function () {
 
     window.onscroll = function () {
@@ -34,7 +25,7 @@ $(document).ready(function () {
 
     } else if (pageView == '3') {
         $('#customer_profile').hide(); $('#cus_document').hide(); $('#customer_loan_calc').show();
-        verificationPerson();
+        resetverificationinfoList();
         initLoanSection();
     }
 
@@ -216,41 +207,18 @@ function resetFamDetails() {
     });
 }
 
-// Verification Info Person 
-function verificationPerson() {
-    let cus_id = $('#cus_id').val();
-
-    var verification_person_upd = $('#verification_person_upd').val();
-    var values = verification_person_upd.split(',');
-
-
-    $.ajax({
-        url: 'verificationFile/verificationFam.php',
-        type: 'post',
-        data: { "cus_id": cus_id },
-        dataType: 'json',
-        success: function (response) {
-            personMultiselect.clearStore();
-            var len = response.length;
-            for (var i = 0; i < len; i++) {
-                var fam_name = response[i]['fam_name'];
-                var fam_id = response[i]['fam_id'];
-                var selected = '';
-                if (verification_person_upd != '' && values.includes(String(fam_id))) {
-                    selected = 'selected';
-                }
-                var items = [
-                    {
-                        value: fam_id,
-                        label: fam_name,
-                        selected: selected,
-                    }
-                ];
-                personMultiselect.setChoices(items);
-                personMultiselect.init();
-            }
-        }
-    });
+// Verification Info 
+function resetverificationinfoList() {
+  let req_id = $("#req_id").val();
+  $.ajax({
+    url: "verificationFile/LoanCalculation/verification_info_list.php",
+    type: "POST",
+    data: { req_id },
+    cache: false,
+    success: function (html) {
+      $("#VerificationResetTable").empty().html(html);
+    },
+  });
 }
 
 ///////////////////////// Property Info Starts /////////////////////////////////////

@@ -154,54 +154,6 @@ if (isset($_POST['loan_cal_id'])) { //To check Whether it is for update
     $loan_cal_id = $_POST['loan_cal_id'];
 }
 
-if (isset($_POST['Communitcation_to_cus_ack'])) {
-    $Communitcation_to_cus = $_POST['Communitcation_to_cus_ack'];
-}
-
-$verify_audio ='';
-if (!empty($_FILES['verification_audio'])) {
-    
-    $filesArr3 = $_FILES['verification_audio'];
-    $uploadDir = "uploads/verification/verifyInfo_audio/";
-
-    foreach ($filesArr3['name'] as $key => $val) {
-
-        $fileName = basename($filesArr3['name'][$key]);
-        $fileType = pathinfo($fileName, PATHINFO_EXTENSION); //get the file extention
-
-        $uniqueFileName = uniqid() . '.' . $fileType;
-
-        //this loop will continue until it generates a unique file name
-        while (file_exists($uploadDir . $uniqueFileName)) {
-            $uniqueFileName = uniqid() . '.' . $fileType;
-        }
-
-        if (
-            move_uploaded_file(
-                $filesArr3['tmp_name'][$key],
-                $uploadDir . $uniqueFileName
-            )
-        ) {
-            $verify_audio .= $uniqueFileName . ',';
-        }
-    }
-}
-
-$verify_audio = implode(',', array_filter([
-    rtrim($verify_audio, ','),
-    trim($_POST['verification_audio_upd'] ?? '', ',')
-]));
-
-if (isset($_POST['verifyPerson'])) {
-    $verifyPerson = $_POST['verifyPerson'];
-}
-if (isset($_POST['verification_location_ack'])) {
-    $verification_location = $_POST['verification_location_ack'];
-}
-if (isset($_POST['verify_remark_ack'])) {
-    $verify_remark = $_POST['verify_remark_ack'];
-}
-
 if (isset($_POST['cus_profile_id'])) {
     $cus_profile_id = $_POST['cus_profile_id'];
 }
@@ -209,12 +161,12 @@ if (isset($_POST['cus_profile_id'])) {
 try {
 
     if ($loan_cal_id > 0 and $loan_cal_id != '') {
-        $insresult = $connect->query("UPDATE acknowlegement_loan_calculation SET cus_id_loan = '$cus_id_loan', cus_name_loan = '$cus_name_loan', cus_data_loan = '$cus_data_loan', mobile_loan = '$mobile_loan', pic_loan = '$pic_loan', loan_category = '$loan_category', sub_category = '$sub_category', tot_value = '$tot_value', ad_amt = '$ad_amt', loan_amt = '$loan_amt', profit_type = '$profit_type', due_method_calc = '$due_method_calc', due_type = '$due_type', profit_method = '$profit_method', calc_method = '$calc_method', due_method_scheme = '$due_method_scheme', profit_method_scheme = '$scheme_profit_method', day_scheme = '$day_scheme', scheme_name = '$scheme_name', int_rate = '$int_rate', due_period = '$due_period', doc_charge = '$doc_charge', proc_fee = '$proc_fee', loan_amt_cal = '$loan_amt_cal', principal_amt_cal = '$principal_amt_cal', int_amt_cal = '$int_amt_cal', tot_amt_cal = '$tot_amt_cal', due_amt_cal = '$due_amt_cal', doc_charge_cal = '$doc_charge_cal', proc_fee_cal = '$proc_fee_cal', net_cash_cal = '$net_cash_cal', due_start_from = '$due_start_from', maturity_month = '$maturity_month', collection_method = '$collection_method', communication = '$Communitcation_to_cus', com_audio = '$verify_audio', verification_person = '$verifyPerson', verification_location = '$verification_location', verify_remark = '$verify_remark', cus_status = 12, update_login_id = $userid, update_date = CURRENT_TIMESTAMP() WHERE req_id = $req_id ");
+        $insresult = $connect->query("UPDATE acknowlegement_loan_calculation SET cus_id_loan = '$cus_id_loan', cus_name_loan = '$cus_name_loan', cus_data_loan = '$cus_data_loan', mobile_loan = '$mobile_loan', pic_loan = '$pic_loan', loan_category = '$loan_category', sub_category = '$sub_category', tot_value = '$tot_value', ad_amt = '$ad_amt', loan_amt = '$loan_amt', profit_type = '$profit_type', due_method_calc = '$due_method_calc', due_type = '$due_type', profit_method = '$profit_method', calc_method = '$calc_method', due_method_scheme = '$due_method_scheme', profit_method_scheme = '$scheme_profit_method', day_scheme = '$day_scheme', scheme_name = '$scheme_name', int_rate = '$int_rate', due_period = '$due_period', doc_charge = '$doc_charge', proc_fee = '$proc_fee', loan_amt_cal = '$loan_amt_cal', principal_amt_cal = '$principal_amt_cal', int_amt_cal = '$int_amt_cal', tot_amt_cal = '$tot_amt_cal', due_amt_cal = '$due_amt_cal', doc_charge_cal = '$doc_charge_cal', proc_fee_cal = '$proc_fee_cal', net_cash_cal = '$net_cash_cal', due_start_from = '$due_start_from', maturity_month = '$maturity_month', collection_method = '$collection_method', cus_status = 12, update_login_id = $userid, update_date = CURRENT_TIMESTAMP() WHERE req_id = $req_id ");
 
         $connect->query("DELETE FROM acknowledgement_loan_cal_category WHERE req_id = '$req_id'");
 
         for ($i = 0; $i < sizeof($category_info); $i++) {
-            $insertCategory = $connect->query("INSERT INTO acknowledgement_loan_cal_category(req_id, loan_cal_id, category) VALUES ('$req_id', '$loan_cal_id', '$category_info[$i]' )");
+            $insertCategory = $connect->query("INSERT INTO acknowledgement_loan_cal_category(req_id, loan_cal_id, category) VALUES ('$req_id', '$loan_cal_id', '$category_info[$i]')");
         }
     }
 

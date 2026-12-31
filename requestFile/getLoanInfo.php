@@ -8,7 +8,7 @@ if (isset($_POST['cus_id'])) {
 }
 
 $response = array();
-$result = $connect->query("SELECT lc.collection_info,lcat.loan_limit FROM loan_calculation lc JOIN loan_category lcat ON lcat.sub_category_name = lc.sub_category where lc.status=0 and lc.sub_category = '" . strip_tags($sub_cat_id) . "' ");
+$result = $connect->query("SELECT lc.collection_info, lcat.loan_limit FROM loan_calculation lc JOIN loan_category lcat ON lcat.sub_category_name = lc.sub_category WHERE lc.status = 0 AND lc.sub_category = '" . strip_tags($sub_cat_id) . "' ");
 if ($result->rowCount() > 0) {
 
     $row = $result->fetch();
@@ -29,18 +29,18 @@ if ($result->rowCount() > 0) {
 
 // to set loan imit
 // take customer loan limit if customer is exist
-$qry = $connect->query("SELECT loan_limit from customer_register where cus_id = '$cus_id'");
+$qry = $connect->query("SELECT loan_limit FROM customer_profile WHERE cus_id = '$cus_id' ORDER BY id DESC LIMIT 1");
 if ($qry->rowCount() > 0) {
     $row = $qry->fetch();
     $cus_limit = intVal($row['loan_limit']);
 
-    $qry01 = $connect->query("SELECT SUM(alc.tot_amt_cal) as tot_amt_cal, due_type from in_issue ii JOIN acknowlegement_loan_calculation alc ON alc.req_id = ii.req_id where ii.cus_id = '$cus_id' and (ii.cus_status >= 14 and ii.cus_status <= 20)  ");
+    $qry01 = $connect->query("SELECT SUM(alc.tot_amt_cal) AS tot_amt_cal, due_type FROM in_issue ii JOIN acknowlegement_loan_calculation alc ON alc.req_id = ii.req_id WHERE ii.cus_id = '$cus_id' AND (ii.cus_status >= 14 AND ii.cus_status <= 20)");
     $row01 = $qry01->fetch();
     $tot_amt_cal = $row01['tot_amt_cal'];
     $loan_type = ($row01['due_type'] == 'Interest') ? 'interest' : 'emi';
 
     // take the amount which he paid till now
-    $qry02 = $connect->query("SELECT SUM(c.due_amt_track) as due_amt_track, SUM(c.pre_close_waiver) as pre_close_waiver, SUM(c.princ_amt_track) as princ_amt_track, SUM(c.int_amt_track) as int_amt_track from in_issue ii JOIN collection c ON c.req_id = ii.req_id where ii.cus_id = '$cus_id' and (ii.cus_status >= 14 and ii.cus_status <= 20)");
+    $qry02 = $connect->query("SELECT SUM(c.due_amt_track) AS due_amt_track, SUM(c.pre_close_waiver) AS pre_close_waiver, SUM(c.princ_amt_track) AS princ_amt_track, SUM(c.int_amt_track) AS int_amt_track FROM in_issue ii JOIN collection c ON c.req_id = ii.req_id WHERE ii.cus_id = '$cus_id' AND (ii.cus_status >= 14 AND ii.cus_status <= 20)");
     $row02 = $qry02->fetch();
     $due_amt_track = $row02['due_amt_track'];
     $pre_close_waiver = $row02['pre_close_waiver'];

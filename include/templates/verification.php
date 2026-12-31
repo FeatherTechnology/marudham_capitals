@@ -128,18 +128,6 @@ $getCustomerReg = $userObj->getCustomerRegister($mysqli, $cus_id);
 if (sizeof($getCustomerReg) > 0) {
 	for ($i = 0; $i < sizeof($getCustomerReg); $i++) {
 		$autogen_cus_id 			= $getCustomerReg['autogen_cus_id'];
-		$how_to_know 			= $getCustomerReg['how_to_know'];
-		$loan_count 			= $getCustomerReg['loan_count'];
-		$first_loan_date 		= $getCustomerReg['first_loan_date'];
-		$travel_with_company 	= $getCustomerReg['travel_with_company'];
-		$monthly_income 		= $getCustomerReg['monthly_income'];
-		$income_date 		= $getCustomerReg['income_date'];
-		$other_income 			= $getCustomerReg['other_income'];
-		$support_income 		= $getCustomerReg['support_income'];
-		$commitment 			= $getCustomerReg['commitment'];
-		$monthly_due_capacity 	= $getCustomerReg['monthly_due_capacity'];
-		$loan_limit 			= $getCustomerReg['loan_limit'];
-		$about_customer 		= $getCustomerReg['about_customer'];
 		$residential_type 		= $getCustomerReg['residential_type'];
 		$residential_details 	= $getCustomerReg['residential_details'];
 		$residential_address 	= $getCustomerReg['residential_address'];
@@ -186,7 +174,19 @@ if (sizeof($getCustomerProfile) > 0) {
 	$cus_exist_type = $getCustomerProfile['cus_exist_type'];
 	$cp_cus_status = $getCustomerProfile['cus_status'];
 	$dow 					= $getCustomerProfile['dow'];
-	$abt_occ 					= $getCustomerProfile['abt_occ'];
+	$abt_occ 				= $getCustomerProfile['abt_occ'];
+	$how_to_know 			= $getCustomerProfile['how_to_know'];
+	$loan_count 			= $getCustomerProfile['loan_count'];
+	$first_loan_date 		= $getCustomerProfile['first_loan_date'];
+	$travel_with_company 	= $getCustomerProfile['travel_with_company'];
+	$monthly_income 		= $getCustomerProfile['monthly_income'];
+	$income_date 			= $getCustomerProfile['income_date'];
+	$other_income 			= $getCustomerProfile['other_income'];
+	$support_income 		= $getCustomerProfile['support_income'];
+	$commitment 			= $getCustomerProfile['commitment'];
+	$monthly_due_capacity 	= $getCustomerProfile['monthly_due_capacity'];
+	$loan_limit 			= $getCustomerProfile['loan_limit'];
+	$about_customer 		= $getCustomerProfile['about_customer'];
 }
 
 //////////////////////// Customer Profile Info END ///////////////////////////////
@@ -290,11 +290,6 @@ if (sizeof($getLoanCalculation) > 0) {
 		$due_start_from = $getLoanCalculation['due_start_from'];
 		$maturity_month = $getLoanCalculation['maturity_month'];
 		$collection_method = $getLoanCalculation['collection_method'];
-		$communication = $getLoanCalculation['communication'];
-		$com_audio = $getLoanCalculation['com_audio'];
-		$verification_person = $getLoanCalculation['verification_person'];
-		$verification_location = $getLoanCalculation['verification_location'];
-		$verify_remark = $getLoanCalculation['verify_remark'];
 		$cus_status_lc = $getLoanCalculation['cus_status'];
 	}
 
@@ -398,9 +393,6 @@ $sub_area_topbar = isset($sub_area_name) && $sub_area_name != '' ? $sub_area_nam
 			<input type="hidden" name="sub_area_upd" id="sub_area_upd" value="<?php if (isset($area_confirm_subarea)) {
 																					echo $area_confirm_subarea;
 																				} ?>" />
-			<input type="hidden" name="verification_person_upd" id="verification_person_upd" value="<?php if (isset($verification_person)) {
-																										echo $verification_person;
-																									} ?>" />
 			<input type="hidden" name="cus_Tableid" id="cus_Tableid" value="<?php if (isset($cus_Tableid)) {
 																				echo $cus_Tableid;
 																			} ?>" />
@@ -1242,9 +1234,7 @@ $sub_area_topbar = isset($sub_area_name) && $sub_area_name != '' ? $sub_area_nam
 								<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
 									<div class="form-group">
 										<label for="cus_monthly_income"> Monthly Income </label> <span class="required">*</span>
-										<input type="text" class="form-control" name="cus_monthly_income" id="cus_monthly_income" oninput="validateInputNumber(this,'withOutDot')" placeholder="Enter Monthly Income" value="<?php if (isset($monthly_income)) {
-																																													echo moneyFormatIndia($monthly_income);
-																																												} ?>" tabindex="57">
+										<input type="text" class="form-control" name="cus_monthly_income" id="cus_monthly_income" oninput="validateInputNumber(this,'withOutDot')" placeholder="Enter Monthly Income" value="<?php if (isset($monthly_income)) {echo moneyFormatIndia($monthly_income);} ?>" tabindex="57">
 										<span class="text-danger" style='display:none' id='monthlyIncomeCheck'>Please Enter Monthly Income </span>
 									</div>
 								</div>
@@ -1298,9 +1288,7 @@ $sub_area_topbar = isset($sub_area_name) && $sub_area_name != '' ? $sub_area_nam
 								<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
 									<div class="form-group">
 										<label for="cus_monDue_capacity"> Monthly Due Capacity </label> <span class="required">*</span>
-										<input type="text" class="form-control" name="cus_monDue_capacity" id="cus_monDue_capacity" oninput="validateInputNumber(this,'withOutDot')" placeholder="Enter Monthly Due Capacity" value="<?php if (isset($monthly_due_capacity)) {
-																																															echo moneyFormatIndia($monthly_due_capacity);
-																																														} ?>" tabindex="61">
+										<input type="text" class="form-control" name="cus_monDue_capacity" id="cus_monDue_capacity" oninput="validateInputNumber(this,'withOutDot')" placeholder="Enter Monthly Due Capacity" value="<?php if (isset($monthly_due_capacity)) {echo moneyFormatIndia($monthly_due_capacity);} ?>" tabindex="61">
 										<span class="text-danger" style='display:none' id='monthlyDueCapacityCheck'> Please Enter Monthly Due Capacity </span>
 									</div>
 								</div>
@@ -1349,9 +1337,7 @@ $sub_area_topbar = isset($sub_area_name) && $sub_area_name != '' ? $sub_area_nam
 								<div class="col-xl-4 col-lg-6 col-md-8 col-sm-12 col-12">
 									<div class="form-group">
 										<label for="about_cus"> About Customer </label> <span class="required">*</span>
-										<textarea class="form-control" name="about_cus" id="about_cus" tabindex="64"><?php if (isset($about_customer)) {
-																															echo $about_customer;
-																														} ?></textarea>
+										<textarea class="form-control" name="about_cus" id="about_cus" tabindex="64"><?php if (isset($about_customer)) {echo $about_customer;} ?></textarea>
 										<span class="text-danger" style='display:none' id='aboutcusCheck'> Please Enter About Customer </span>
 									</div>
 								</div>
@@ -2089,144 +2075,31 @@ $sub_area_topbar = isset($sub_area_name) && $sub_area_name != '' ? $sub_area_nam
 					</div>
 					<!-- Possibility info -->
 
-					<!-- Personal info START -->
-					<!-- <div class="card">
-						<div class="card-header">Personal Info <span style="font-weight:bold" class=""></span></div>
-						<div class="card-body">
-							<div class="row">
-								<div class="col-md-8">
-									<div class="row">
-										<div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-8">
-											<div class="form-group">
-												<label for="cus_id_loan">Customer ID</label><span class="required">&nbsp;*</span>-->
-					<input type="hidden" class="form-control" id="cus_id_loan" name="cus_id_loan" readonly value='<?php if (isset($cus_id_loan)) {
-																														echo $cus_id_loan;
-																													} elseif (isset($cus_id_lc)) {
-																														echo $cus_id_lc;
-																													} ?>' >
-					<!--</div>
-										</div>
-
-										<div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-8">
-											<div class="form-group">
-												<label for="cus_name_loan">Customer Name</label><span class="required">&nbsp;*</span>-->
-					<input type="hidden" class="form-control" id="cus_name_loan" name="cus_name_loan" readonly value='<?php if (isset($cus_name_loan)) {
-																															echo $cus_name_loan;
-																														} elseif (isset($cus_name_lc)) {
-																															echo $cus_name_lc;
-																														} ?>'>
-					<!--</div>
-										</div>
-										<div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-8">
-											<div class="form-group">
-												<label for="cus_data_loan">Customer Data</label><span class="required">&nbsp;*</span>-->
-					<input type="hidden" class="form-control" id="cus_data_loan" name="cus_data_loan" readonly value='<?php if (isset($cus_data_loan)) {
-																															echo $cus_data_loan;
-																														} elseif (isset($cus_data_lc)) {
-																															echo $cus_data_lc;
-																														} ?>' >
-					<!--</div>
-										</div>
-
-										<div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-8">
-											<div class="form-group">
-												<label for="mobile_loan">Mobile No</label><span class="required">&nbsp;*</span>-->
-					<input type="hidden" class="form-control" id="mobile_loan" name="mobile_loan" readonly value='<?php if (isset($mobile_loan)) {
-																														echo $mobile_loan;
-																													} elseif (isset($mobile_lc)) {
-																														echo $mobile_lc;
-																													} ?>'>
-					<!--</div>
-										</div>
-									</div>
-								</div>
-
-								<div class="col-md-4">
-									<div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-6">
-										<div class="form-group" style="margin-left: 30px;margin-top:-20px;">
-											<label for="pic" style="margin-left: -20px;">Photo</label><span class="required">&nbsp;*</span><br>-->
-					<input type="hidden" name="pic_loan" id="pic_loan" value="<?php if (isset($pic_loan)) {
-																					echo $pic_loan;
-																				} elseif (isset($cus_pic_lc)) {
-																					echo $cus_pic_lc;
-																				} ?>"><!--
-											comment it <img id='imgshow' class="img_show" src='img/avatar.png' /> comment it
-											<img id='imgshow' class="img_show" src='' />
-										</div>
-									</div>
-								</div>
-
-							</div>
-						</div>
-					</div> -->
-					<!-- Personal info END -->
-
 					<!--  Verification Info START -->
 					<div class="card">
-						<div class="card-header"> Verfication Info <span style="font-weight:bold" class=""></span></div>
+						<div class="card-header"> Verification info <span class="required">&nbsp;*</span>
+							<button type="button" class="btn btn-primary" id="verification_info_add" name="verification_info_add" data-toggle="modal" data-target=".addVerificationInfo" style="padding: 5px 35px; float: right;" tabindex='51' onclick="resetVerificationInfo();verificationPerson();"><span class="icon-add"></span></button>
+						</div>
+						<span class="text-danger" style='display:none' id='verification_infoCheck'>Please Fill Verification Info </span>
 						<div class="card-body">
+
 							<div class="row">
 
-								<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
-									<div class="form-group">
-										<label for="Communitcation_to_cus"> Communitcation </label> <span class="required">*</span>
-										<select type="text" class="form-control" name="Communitcation_to_cus" id="Communitcation_to_cus" tabindex="116">
-											<option value=""> Select Communication </option>
-											<option value="0" <?php if (isset($communication) and $communication == '0') echo 'selected'; ?>> Phone </option>
-											<option value="1" <?php if (isset($communication) and $communication == '1') echo 'selected'; ?>> Direct </option>
-										</select>
-										<span class="text-danger" style='display:none' id='communicationCheck'>Please Select communication </span>
-									</div>
-								</div>
-								<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12" <?php if (isset($communication)) {
-																							if ($communication == '1') { ?> style="display: none;" <?php }
-																																			} else { ?> style="display: none;" <?php } ?> id="verifyaudio">
-									<div class="form-group">
-										<label for="verification_audio_upd"> Audio </label>
-										<input type="hidden" id="verification_audio_upd" name="verification_audio_upd" value="<?php if (isset($com_audio)) {
-																																	echo $com_audio;
-																																} ?>">
-										<input type="file" class="form-control" name="verification_audio[]" id="verification_audio" accept=".mp3,audio/*" tabindex="117" multiple>
-										<?php if (isset($communication)) {
-											if ($communication == '0') { 
-												$upload = explode(',', $com_audio) ?? '';
-												$upd_name = '';
-												foreach ($upload as $upd) {
-													if ($upd != null) {
-														$upd_name .= "<a href=uploads/verification/verifyInfo_audio/".$upd ." target='_blank' style='color: #4ba39b;'>" . $upd . "</a>, ";
-													}
-												} 
-												echo rtrim($upd_name,', ');// to trim the comma at end;
-											}
-										} ?>
-									</div>
-								</div>
-								<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
-									<div class="form-group">
-										<label for="verification_person"> Verification person </label> <span class="required">*</span>
-										<input type="hidden" id="verifyPerson" name="verifyPerson">
-										<select type="text" class="form-control" name="verification_person" id="verification_person" multiple tabindex="118">
-											<option value=""> Select Verification Person </option>
-										</select>
-										<span class="text-danger" style='display:none' id='verificationPersonCheck'>Please Select Verification Person </span>
-									</div>
-								</div>
-
-								<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
-									<div class="form-group">
-										<label for="verification_location"> Verification location </label> <span class="required">*</span>
-										<select type="text" class="form-control" name="verification_location" id="verification_location" tabindex="119">
-											<option value=""> Select Verification location </option>
-											<option value="0" <?php if (isset($verification_location) and $verification_location == '0') echo 'selected'; ?>> On Spot </option>
-											<option value="1" <?php if (isset($verification_location) and $verification_location == '1') echo 'selected'; ?>> Customer Spot </option>
-										</select>
-										<span class="text-danger" style='display:none' id='verificationLocCheck'>Please Select Verification Location </span>
-									</div>
-								</div>
-								<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
-									<div class="form-group">
-										<label for="verify_remark">Remarks</label>
-										<input type="text" class="form-control" id="verify_remark" name="verify_remark" value='<?php if (isset($verify_remark)) echo $verify_remark; ?>' tabindex='120' placeholder="Enter Remarks" pattern="[a-zA-Z\s]+">
+								<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+									<div class="form-group table-responsive" id="VerificationResetTable">
+										<table class="table custom-table modalTable">
+											<thead>
+												<tr>
+													<th width="50"> S.No </th>
+													<th> Communication </th>
+													<th> Audio </th>
+													<th> Verification Person </th>
+													<th> Verification Location </th>
+													<th> Remarks </th>
+												</tr>
+											</thead>
+											<tbody></tbody>
+										</table>
 									</div>
 								</div>
 
@@ -2235,6 +2108,7 @@ $sub_area_topbar = isset($sub_area_name) && $sub_area_name != '' ? $sub_area_nam
 						</div>
 					</div>
 					<!--  Verification Info END -->
+
 					<!-- Loan History START -->
 					<div class="card">
 						<div class="card-header"> Loan History
@@ -4076,4 +3950,125 @@ $sub_area_topbar = isset($sub_area_name) && $sub_area_name != '' ? $sub_area_nam
 		</div>
 	</div>
 </div>
+
+<!-- ////////////////////////////////////////////////////////// Verification Info Modal Start ////////////////////////////////////////////////////////////// -->
+<div class="modal fade addVerificationInfo" tabindex="-1" role="dialog">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content" style="background-color: white">
+			<div class="modal-header">
+				<h5 class="modal-title" id="myLargeModalLabel">Add Verification Info</h5>
+				<button type="button" class="close" data-dismiss="modal" onclick="resetverificationinfoList()">
+					<span aria-hidden="true">&times;</span>
+				</button>
+			</div>
+			<div class="modal-body">
+				<!-- alert messages -->
+				<div id="verificationinfoInsertOk" class="successalert"> Verification Info Added Successfully
+					<span class="custclosebtn" onclick="this.parentElement.style.display='none';"><span class="icon-squared-cross"></span></span>
+				</div>
+
+				<div id="verificationinfoUpdateok" class="successalert"> Verification Info Updated Succesfully! 
+					<span class="custclosebtn" onclick="this.parentElement.style.display='none';"><span class="icon-squared-cross"></span></span>
+				</div>
+
+				<div id="verificationinfoNotOk" class="unsuccessalert"> Something Went Wrong! 
+					<span class="custclosebtn" onclick="this.parentElement.style.display='none';"><span class="icon-squared-cross"></span></span>
+				</div>
+
+				<div id="verificationinfoDeleteOk" class="unsuccessalert"> Verification Info Deleted
+					<span class="custclosebtn" onclick="this.parentElement.style.display='none';"><span class="icon-squared-cross"></span></span>
+				</div>
+
+				<div id="verificationinfoDeleteNotOk" class="unsuccessalert"> Verification Info not Deleted 
+					<span class="custclosebtn" onclick="this.parentElement.style.display='none';"><span class="icon-squared-cross"></span></span>
+				</div>
+
+				<br />
+
+				<div class="row">
+
+					<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+						<div class="form-group">
+							<label for="verification_person"> Verification person </label> <span class="required">*</span>
+							<select type="text" class="form-control" name="verification_person" id="verification_person" multiple tabindex="1">
+								<option value=""> Select Verification Person </option>
+							</select>
+							<span class="text-danger" style='display:none' id='verificationPersonCheck'>Please Select Verification Person</span>
+						</div>
+					</div>
+
+					<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+						<div class="form-group">
+							<label for="Communitcation_to_cus"> Communitcation </label> <span class="required">*</span>
+							<select type="text" class="form-control" name="Communitcation_to_cus" id="Communitcation_to_cus" tabindex="2">
+								<option value=""> Select Communication </option>
+								<option value="0"> Phone </option>
+								<option value="1"> Direct </option>
+							</select>
+							<span class="text-danger" style='display:none' id='communicationCheck'>Please Select communication</span>
+						</div>
+					</div>
+
+					<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12" id="verifyaudio" style="display:none">
+						<div class="form-group">
+							<label for="verification_audio_upd"> Audio </label>
+							<input type="hidden" id="verification_audio_upd" name="verification_audio_upd" value="">
+							<input type="file" class="form-control" name="verification_audio[]" id="verification_audio" accept=".mp3,audio/*" tabindex="3" multiple>
+							<span class="info_audio_file"></span>
+							<span class="text-danger" style='display:none' id='verificationAudioCheck'>Please Select Audio</span>
+						</div>
+					</div>
+
+					<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+						<div class="form-group">
+							<label for="verification_location"> Verification location </label> <span class="required">*</span>
+							<select type="text" class="form-control" name="verification_location" id="verification_location" tabindex="4">
+								<option value=""> Select Verification location </option>
+								<option value="0"> On Spot </option>
+								<option value="1"> Customer Spot </option>
+							</select>
+							<span class="text-danger" style='display:none' id='verificationLocCheck'>Please Select Verification Location</span>
+						</div>
+					</div>
+
+					<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+						<div class="form-group">
+							<label for="verify_remark">Remarks</label>
+							<input type="text" class="form-control" id="verify_remark" name="verify_remark" value="" tabindex="5" placeholder="Enter Remarks" pattern="[a-zA-Z\s]+">
+						</div>
+					</div>
+
+					<div class="col-xl-2 col-lg-2 col-md-6 col-sm-4 col-12">
+						<input type="hidden" name="verificationInfoID" id="verificationInfoID">
+						<button type="button" tabindex="6" name="verificationInfoBtn" id="verificationInfoBtn" class="btn btn-primary" style="margin-top: 19px;">Submit</button>
+					</div>
+
+				</div>
+				</br>
+
+				<div id="verificationInfoTable" style="overflow-x: scroll;">
+					<table class="table custom-table modalTable">
+						<thead>
+							<tr>
+								<th width="50"> S.No </th>
+								<th> Verification Person </th>
+								<th> Communication </th>
+								<th> Audio </th>
+								<th> Verification Location </th>
+								<th> Remarks </th>
+								<th> ACTION </th>
+							</tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-dismiss="modal" onclick="resetverificationinfoList()" tabindex="7">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- ////////////////////////////////////////////////////////// Verification Info Modal END ////////////////////////////////////////////////////////////// -->
+
 <?php require_once __DIR__ . "/../common/fingerprintlibrary.php"; ?>

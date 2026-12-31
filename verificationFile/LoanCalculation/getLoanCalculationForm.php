@@ -114,55 +114,26 @@
 
 				<!-- ///////////////////////////////////////////////// Verification Info START ///////////////////////////////////////////////////////////// -->
 				<div class="card">
-					<div class="card-header"> Verfication Info <span style="font-weight:bold"></span></div>
+					<div class="card-header"> Verification info </div>
 					<div class="card-body">
+
 						<div class="row">
 
-							<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
-								<div class="form-group">
-									<label for="Communitcation">Communitcation</label><span class="required">&nbsp;*</span>
-									<select type="text" class="form-control" name="Communitcation_to_cus" id="Communitcation_to_cus" tabindex='14'>
-										<option value=""> Select Communication </option>
-										<option value="0"> Phone </option>
-										<option value="1"> Direct </option>
-									</select>
-								</div>
-							</div>
-
-							<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 verify_audio_div">
-								<div class="form-group">
-									<label for="Communitcation"> Audio </label>
-									<input type="hidden" id="verification_audio_upd" name="verification_audio_upd" value="">
-									<input type="file" class="form-control" name="verification_audio[]" id="verification_audio" accept=".mp3,audio/*" tabindex="15" multiple>
-									<span id="audio_files"></span>
-								</div>
-							</div>
-
-							<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
-								<div class="form-group">
-									<label for="Verificationperson">Verification person</label> <span class="required">&nbsp;*</span>
-									<input type="hidden" id="verifyPerson" name="verifyPerson">
-									<select type="text" class="form-control" name="verification_person" id="verification_person" multiple tabindex='16'>
-										<option value=""> Select Verification Person </option>
-									</select>
-								</div>
-							</div>
-
-							<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
-								<div class="form-group">
-									<label for="Verificationlocation">Verification location</label> <span class="required">&nbsp;*</span>
-									<select type="text" class="form-control" name="verification_location" id="verification_location" tabindex='17'>
-										<option value=""> Select Verification location </option>
-										<option value="0"> On Spot </option>
-										<option value="1"> Customer Spot </option>
-									</select>
-								</div>
-							</div>
-
-							<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
-								<div class="form-group">
-									<label for="verify_remark">Remarks</label>
-									<input type="text" class="form-control" name="verify_remark" id="verify_remark" tabindex="18">
+							<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+								<div class="form-group table-responsive" id="VerificationResetTable">
+									<table class="table custom-table modalTable">
+										<thead>
+											<tr>
+												<th width="50"> S.No </th>
+												<th> Communication </th>
+												<th> Audio </th>
+												<th> Verification Person </th>
+												<th> Verification Location </th>
+												<th> Remarks </th>
+											</tr>
+										</thead>
+										<tbody></tbody>
+									</table>
 								</div>
 							</div>
 
@@ -450,44 +421,10 @@
 
 <script>
 	
-const personMultiselect = new Choices("#verification_person", {
-  removeItemButton: true,
-  noChoicesText: null,
-  placeholder: true,
-  placeholderValue: "Select Verification Person",
-  allowHTML: true,
-});
-
 $(document).ready(function () {
-
-	$(document).on("change", "#Communitcation_to_cus", function () {
-        let com = $(this).val();
-
-        if (com == "0") {
-            $(".verify_audio_div").show();
-        } else {
-            $(".verify_audio_div").hide();
-        }
-    });
 
     $(document).on("click", "#submit_loan_calculation", function (e) {
         e.preventDefault(); // stop default form submit
-
-        //Verification Person Multi select store
-        var person_list = personMultiselect.getValue();
-        var person = "";
-        for (var i = 0; i < person_list.length; i++) {
-            if (i > 0) {
-            person += ",";
-            }
-            person += person_list[i].value;
-        }
-        var arr = person.split(",");
-        arr.sort(function (a, b) {
-            return a - b;
-        });
-        var sortedStr = arr.join(",");
-        $("#verifyPerson").val(sortedStr);
 
         const submit_btn = $(this);
         submit_btn.prop('disabled', true);
@@ -550,12 +487,7 @@ function getCustomerLoanCalc(req_id, cus_id, dsbled) {
             $('#possibility_due_period').val(html.requestInfo.due_period);
 
             //Verification Info
-            $('#Communitcation_to_cus').val(html.loanCalcInfo.communication);
-            $('#verification_audio_upd').val(html.loanCalcInfo.com_audio);
-            $('#verification_location').val(html.loanCalcInfo.verification_location);
-            $('#verify_remark').val(html.loanCalcInfo.verify_remark);
-
-            verificationPerson(cus_id, html.loanCalcInfo.verification_person);
+            resetverificationinfoList(req_id);
 
             //loan info
             $('#loan_category').val(html.loanCalcInfo.loan_category_creation_name);
@@ -648,35 +580,15 @@ function getCustomerLoanCalc(req_id, cus_id, dsbled) {
     });
 }
 
-// Verification Info Person
-function verificationPerson(cus_id, verification_person_upd) {
-
-  var values = verification_person_upd.split(",");
-
+// Verification Info 
+function resetverificationinfoList(req_id) {
   $.ajax({
-    url: "verificationFile/verificationFam.php",
-    type: "post",
-    data: { cus_id: cus_id },
-    dataType: "json",
-    success: function (response) {
-      personMultiselect.clearStore();
-      for (var i = 0; i < response.length; i++) {
-        var fam_name = response[i]["fam_name"] + " - " + response[i]["relationship"];
-        var fam_id = response[i]["fam_id"];
-        var selected = "";
-        if (verification_person_upd !== "" && values.includes(String(fam_id))) {
-          selected = "selected";
-        }
-        var items = [
-          {
-            value: fam_id,
-            label: fam_name,
-            selected: selected,
-          },
-        ];
-        personMultiselect.setChoices(items);
-        personMultiselect.init();
-      }
+    url: "verificationFile/LoanCalculation/verification_info_list.php",
+    type: "POST",
+    data: { req_id },
+    cache: false,
+    success: function (html) {
+      $("#VerificationResetTable").empty().html(html);
     },
   });
 }

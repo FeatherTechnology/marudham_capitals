@@ -250,34 +250,28 @@ if (sizeof($getCustomerReg) > 0) {
 							<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
 								<div class="form-group">
 									<label for="cus_how_know"> How to Know </label>
-									<input type="text" class="form-control" name="cus_how_know" id="cus_how_know" readonly <?php if (isset($how_to_know)) echo $how_to_know; ?>>
+									<input type="text" class="form-control" name="cus_how_know" id="cus_how_know" readonly>
 								</div>
 							</div>
 
 							<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
 								<div class="form-group">
 									<label for="cus_loan_count"> Loan Counts </label>
-									<input type="text" class="form-control" name="cus_loan_count" id="cus_loan_count" value="<?php if (isset($loan_count)) {
-																																	echo $loan_count;
-																																} ?>" readonly>
+									<input type="text" class="form-control" name="cus_loan_count" id="cus_loan_count" readonly>
 								</div>
 							</div>
 
 							<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
 								<div class="form-group">
 									<label for="cus_frst_loanDate"> First Loan Date </label>
-									<input type="text" class="form-control" name="cus_frst_loanDate" id="cus_frst_loanDate" value="<?php if (isset($first_loan_date)) {
-																																		echo $first_loan_date;
-																																	} ?>" readonly>
+									<input type="text" class="form-control" name="cus_frst_loanDate" id="cus_frst_loanDate" readonly>
 								</div>
 							</div>
 
 							<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
 								<div class="form-group">
 									<label for="cus_travel_cmpy"> Travel with Company </label>
-									<input type="text" class="form-control" name="cus_travel_cmpy" id="cus_travel_cmpy" value="<?php if (isset($travel_with_company)) {
-																																	echo $travel_with_company;
-																																} ?>" readonly>
+									<input type="text" class="form-control" name="cus_travel_cmpy" id="cus_travel_cmpy" readonly>
 								</div>
 							</div>
 
@@ -290,61 +284,49 @@ if (sizeof($getCustomerReg) > 0) {
 							<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
 								<div class="form-group">
 									<label for="cus_monthly_income"> Monthly Income </label>
-									<input type="text" class="form-control" name="cus_monthly_income" id="cus_monthly_income" value="<?php if (isset($monthly_income)) {
-																																			echo moneyFormatIndia($monthly_income);
-																																		} ?>" readonly>
+									<input type="text" class="form-control" name="cus_monthly_income" id="cus_monthly_income" readonly>
 								</div>
 							</div>
 
 							<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
 								<div class="form-group">
 									<label for="income_date"> Income Date </label>
-									<input type="text" class="form-control" name="income_date" id="income_date" readonly <?php if (isset($income_date)) echo $income_date; ?>>
+									<input type="text" class="form-control" name="income_date" id="income_date" readonly>
 								</div>
 							</div>
 
 							<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
 								<div class="form-group">
 									<label for="cus_other_income"> Other Income </label>
-									<input type="text" class="form-control" name="cus_other_income" id="cus_other_income" value="<?php if (isset($other_income)) {
-																																		echo moneyFormatIndia($other_income);
-																																	} ?>" readonly>
+									<input type="text" class="form-control" name="cus_other_income" id="cus_other_income" readonly>
 								</div>
 							</div>
 
 							<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
 								<div class="form-group">
 									<label for="cus_support_income"> Support Income </label>
-									<input type="text" class="form-control" name="cus_support_income" id="cus_support_income" value="<?php if (isset($support_income)) {
-																																			echo moneyFormatIndia($support_income);
-																																		} ?>" readonly>
+									<input type="text" class="form-control" name="cus_support_income" id="cus_support_income" readonly>
 								</div>
 							</div>
 
 							<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
 								<div class="form-group">
 									<label for="cus_Commitment"> Commitment </label>
-									<input type="text" class="form-control" name="cus_Commitment" id="cus_Commitment" value="<?php if (isset($commitment)) {
-																																	echo moneyFormatIndia($commitment);
-																																} ?>" readonly>
+									<input type="text" class="form-control" name="cus_Commitment" id="cus_Commitment" readonly>
 								</div>
 							</div>
 
 							<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
 								<div class="form-group">
 									<label for="cus_monDue_capacity"> Monthly Due Capacity </label>
-									<input type="text" class="form-control" name="cus_monDue_capacity" id="cus_monDue_capacity" value="<?php if (isset($monthly_due_capacity)) {
-																																			echo moneyFormatIndia($monthly_due_capacity);
-																																		} ?>" readonly>
+									<input type="text" class="form-control" name="cus_monDue_capacity" id="cus_monDue_capacity" readonly>
 								</div>
 							</div>
 
 							<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
 								<div class="form-group">
 									<label for="cus_loan_limit"> Customer Limit </label>
-									<input type="text" class="form-control" name="cus_loan_limit" id="cus_loan_limit" value="<?php if (isset($loan_limit)) {
-																																	echo moneyFormatIndia($loan_limit);
-																																} ?>" readonly>
+									<input type="text" class="form-control" name="cus_loan_limit" id="cus_loan_limit" readonly>
 								</div>
 							</div>
 
@@ -385,9 +367,7 @@ if (sizeof($getCustomerReg) > 0) {
 							<div class="col-xl-4 col-lg-6 col-md-8 col-sm-12 col-12">
 								<div class="form-group">
 									<label for="about_cus"> About Customer </label>
-									<textarea class="form-control" name="about_cus" id="about_cus" readonly><?php if (isset($about_customer)) {
-																												echo $about_customer;
-																											} ?></textarea>
+									<textarea class="form-control" name="about_cus" id="about_cus" readonly></textarea>
 								</div>
 							</div>
 						</div>

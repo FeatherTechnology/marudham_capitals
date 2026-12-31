@@ -8,6 +8,7 @@ if(isset($_POST["cus_id"])){
 
 $records = array();
 $how_to_know_obj = [
+    '' => '',
     '0' => 'Customer Reference',
     '1' => 'Advertisement',
     '2' => 'Promotion Activity',
@@ -17,12 +18,11 @@ $how_to_know_obj = [
     '6' => 'Renewal'
 ];
 
-$qry = $connect->query("SELECT autogen_cus_id, cus_id, customer_name, how_to_know, monthly_income, other_income,income_date, support_income, commitment, monthly_due_capacity, loan_limit, about_customer FROM customer_register WHERE cus_id = $cus_id");
+$qry = $connect->query("SELECT cus_id, cus_name, how_to_know, monthly_income, other_income, income_date, support_income, commitment, monthly_due_capacity, loan_limit, about_customer FROM customer_profile WHERE cus_id = $cus_id ORDER BY id DESC LIMIT 1");
 if($qry->rowCount() > 0){
     $row = $qry->fetch();
-    $records['autogen_cus_id'] = $row['autogen_cus_id'];
     $records['cus_id'] = $row['cus_id'];
-    $records['customer_name'] = $row['customer_name'];
+    $records['customer_name'] = $row['cus_name'];
     $records['how_to_know'] = $how_to_know_obj[$row['how_to_know']];
     $records['monthly_income'] = $row['monthly_income'];
     $records['other_income'] = $row['other_income'];
@@ -32,6 +32,12 @@ if($qry->rowCount() > 0){
     $records['monthly_due_capacity'] = $row['monthly_due_capacity'];
     $records['loan_limit'] = $row['loan_limit'];
     $records['about_customer'] = $row['about_customer'];
+}
+
+$sql = $connect->query("SELECT autogen_cus_id FROM customer_register WHERE cus_id = $cus_id");
+if ($sql->rowCount() > 0) {
+    $info = $sql->fetch();
+    $records['autogen_cus_id'] = $info['autogen_cus_id'];
 }
 
 //using in loan issue 

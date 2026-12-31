@@ -74,6 +74,8 @@ $(document).ready(function () {
                     alert('Customer Limit is not set');
                 } else if (cus_limit < loan_amt) {
                     alert('Customer Limit is Less than the Loan amount');
+                } else if (response.loanCat =='1') {
+                    alert('This loan is mismatch with agent and loan category.');
                 } else {
                     Swal.fire({
                         icon: 'info',
