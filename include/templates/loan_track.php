@@ -16,10 +16,6 @@
 <div class="main-container">
 	<!--form start-->
 	<form id="loan_track" name="loan_track" action="" method="post" enctype="multipart/form-data">
-		<input type="hidden" name="pending_sts" id="pending_sts" value="" />
-		<input type="hidden" name="od_sts" id="od_sts" value="" />
-		<input type="hidden" name="due_nil_sts" id="due_nil_sts" value="" />
-		<input type="hidden" name="closed_sts" id="closed_sts" value="" />
 
 		<!-- Row start -->
 		<div class="row gutters">
@@ -180,13 +176,13 @@
 <div id="printcollection" style="display: none"></div>
 
 <!-- /////////////////////////////////////////////////////////////////// Due Chart Modal START ////////////////////////////////////////////////////////////////////// -->
-<div class="modal fade DueChart" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+<div class="modal fade DueChart" tabindex="-1" role="dialog">
 	<div class="modal-dialog modal-lg">
 		<div class="modal-content" style="background-color: white">
 			<div class="modal-header">
 				<h5 class="modal-title" id="dueChartTitle"> Due Chart</h5>
-				<button type="button" class="close" data-dismiss="modal" aria-label="Close" onclick="">
-					<span aria-hidden="true">&times;</span>
+				<button type="button" class="close" data-dismiss="modal">
+					<span>&times;</span>
 				</button>
 			</div>
 			<div class="modal-body">
@@ -209,26 +205,25 @@
 								<th> Collection Location </th>
 							</tr>
 						</thead>
-						<tbody>
-						</tbody>
+						<tbody></tbody>
 					</table>
 				</div>
 			</div>
 			<div class="modal-footer">
-				<button type="button" class="btn btn-secondary" data-dismiss="modal" onclick="">Close</button>
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
 			</div>
 		</div>
 	</div>
 </div>
 <!-- /////////////////////////////////////////////////////////////////// Due Chart Modal END ////////////////////////////////////////////////////////////////////// -->
 <!-- /////////////////////////////////////////////////////////////////// Penalty Char Modal START ////////////////////////////////////////////////////////////////////// -->
-<div class="modal fade PenaltyChart" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+<div class="modal fade PenaltyChart" tabindex="-1" role="dialog">
 	<div class="modal-dialog modal-lg">
 		<div class="modal-content" style="background-color: white">
 			<div class="modal-header">
 				<h5 class="modal-title" id="myLargeModalLabel"> Penalty Chart</h5>
-				<button type="button" class="close" data-dismiss="modal" aria-label="Close" onclick="">
-					<span aria-hidden="true">&times;</span>
+				<button type="button" class="close" data-dismiss="modal">
+					<span>&times;</span>
 				</button>
 			</div>
 			<div class="modal-body">
@@ -245,26 +240,25 @@
 								<th> Waiver Amount </th>
 							</tr>
 						</thead>
-						<tbody>
-						</tbody>
+						<tbody></tbody>
 					</table>
 				</div>
 			</div>
 			<div class="modal-footer">
-				<button type="button" class="btn btn-secondary" data-dismiss="modal" onclick="">Close</button>
+				<button type="button" class="btn btn-secondary">Close</button>
 			</div>
 		</div>
 	</div>
 </div>
 <!-- /////////////////////////////////////////////////////////////////// Penalty Chart Modal END ////////////////////////////////////////////////////////////////////// -->
 <!-- /////////////////////////////////////////////////////////////////// Fine Chart Modal START ////////////////////////////////////////////////////////////// -->
-<div class="modal fade collectionChargeChart" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+<div class="modal fade collectionChargeChart" tabindex="-1" role="dialog">
 	<div class="modal-dialog modal-lg">
 		<div class="modal-content" style="background-color: white">
 			<div class="modal-header">
 				<h5 class="modal-title" id="myLargeModalLabel"> Fine Chart </h5>
-				<button type="button" class="close" data-dismiss="modal" aria-label="Close" onclick="">
-					<span aria-hidden="true">&times;</span>
+				<button type="button" class="close" data-dismiss="modal">
+					<span>&times;</span>
 				</button>
 			</div>
 			<div class="modal-body">
@@ -282,13 +276,12 @@
 								<th> Waiver </th>
 							</tr>
 						</thead>
-						<tbody>
-						</tbody>
+						<tbody></tbody>
 					</table>
 				</div>
 			</div>
 			<div class="modal-footer">
-				<button type="button" class="btn btn-secondary" data-dismiss="modal" onclick="">Close</button>
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
 			</div>
 		</div>
 	</div>
@@ -298,21 +291,20 @@
 <!-- /////////////////////////////////////////////////////////////////// Commitment Chart Modal Start ////////////////////////////////////////////////////////////////////// -->
 
 <!-- Modal for Commitment Chart just view table   -->
-<div class="modal fade" id="commitmentChart" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-	<div class="modal-dialog modal-lg " role="document">
+<div class="modal fade" id="commitmentChart" tabindex="-1" role="dialog">
+	<div class="modal-dialog modal-lg" role="document">
 		<div class="modal-content" style="background-color: white">
 			<div class="modal-header">
 				<h5 class="modal-title" id="exampleModalLongTitle">Commitment Chart</h5>
-				<button type="button" class="close" data-dismiss="modal" tabindex="1" aria-label="Close">
-					<span aria-hidden="true">&times;</span>
+				<button type="button" class="close" data-dismiss="modal" tabindex="1">
+					<span>&times;</span>
 				</button>
 			</div>
 			<div class="modal-body">
 				<div class="container-fluid">
-
 					<div class="col-12">
 						<div class="row">
-							<div class="col-12" id='commChartDiv'></div>
+							<div class="col-12 table-responsive" id='commChartDiv'></div>
 						</div>
 					</div>
 				</div>
@@ -328,18 +320,17 @@
 <!-- /////////////////////////////////////////////////////////////////// Stage Details Modal Start ////////////////////////////////////////////////////////////////////// -->
 
 <!-- Modal for Details based on stages - just view table   -->
-<div class="modal fade" id="stageDetails" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+<div class="modal fade" id="stageDetails" tabindex="-1" role="dialog">
 	<div class="modal-dialog modal-lg " role="document">
 		<div class="modal-content" style="background-color: white">
 			<div class="modal-header">
 				<h5 class="modal-title" id="exampleModalLongTitle">Stage Details</h5>
-				<button type="button" class="close" data-dismiss="modal" tabindex="1" aria-label="Close">
-					<span aria-hidden="true">&times;</span>
+				<button type="button" class="close" data-dismiss="modal" tabindex="1">
+					<span>&times;</span>
 				</button>
 			</div>
 			<div class="modal-body">
 				<div class="container-fluid">
-
 					<div id='stageDetailsDiv'></div>
 				</div>
 			</div>

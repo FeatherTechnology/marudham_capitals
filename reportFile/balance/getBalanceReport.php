@@ -64,7 +64,7 @@ if (!empty($_POST['search'])) {
         al.area_name LIKE :search OR
         sal.sub_area_name LIKE :search
     )";
-    $params[':search'] = '%' . $_POST['search'] . '%';
+    $params[':search'] = $_POST['search'] . '%';
 }
 
 $order_clause = "";

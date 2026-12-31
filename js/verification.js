@@ -1346,7 +1346,7 @@ function getresponsiblecolumn(ag_id) {
         $(".responsible").show();
       } else {
         $(".responsible").hide();
-        $("#cus_responsible").val('');
+        $("#cus_responsible").val('').trigger('change');
       }
     },
   });
@@ -1705,38 +1705,41 @@ function getOldGuarentorImg() {
 
 // Verification Info Person
 function verificationPerson() {
-  let cus_id = $("#cus_id").val();
 
-  var verification_person_upd = $("#verification_person_upd").val();
-  var values = verification_person_upd.split(",");
+  let cus_id = $("#cus_id").val();
 
   $.ajax({
     url: "verificationFile/verificationFam.php",
-    type: "post",
+    type: "POST",
     data: { cus_id: cus_id },
     dataType: "json",
+
     success: function (response) {
-      personMultiselect.clearStore();
-      var len = response.length;
-      for (var i = 0; i < len; i++) {
-        var fam_name =
-          response[i]["fam_name"] + " - " + response[i]["relationship"];
-        var fam_id = response[i]["fam_id"];
-        var selected = "";
-        if (verification_person_upd !== "" && values.includes(String(fam_id))) {
-          selected = "selected";
-        }
-        var items = [
-          {
-            value: fam_id,
-            label: fam_name,
-            selected: selected,
-          },
-        ];
-        personMultiselect.setChoices(items);
-        personMultiselect.init();
-      }
-    },
+
+      // Prepare all choices
+      let items = [];
+
+      // Add family members
+      response.forEach(function (item) {
+
+        items.push({
+          value: String(item.fam_id),
+          label: item.fam_name + " - " + item.relationship
+        });
+
+      });
+
+      // Clear previous selections
+      personMultiselect.removeActiveItems();
+
+      // Replace existing choices with new choices
+      personMultiselect.setChoices(
+        items,
+        "value",
+        "label",
+        true
+      );
+    }
   });
 }
 
@@ -3872,10 +3875,10 @@ function validation(event) {
   let famCnt = $("#famTable").DataTable().rows().count();
   if (famCnt == 0) {
     event.preventDefault();
-    $("#kyc_infoCheck").show();
+    $("#family_infoCheck").show();
     validation = false;
   } else {
-    $("#kyc_infoCheck").hide();
+    $("#family_infoCheck").hide();
   }
 
   let kycCnt = $("#kyc_dataTable").DataTable().rows().count();
@@ -5016,9 +5019,213 @@ async function getDocumentFunc() {
 //////////////////////////////////////////////////////////////////// Loan Calculation Functions Start ///////////////////////////////////////////////////////////////////////////////
 function onLoadEditFunction() {
   //On load for Loan Calculation edit
-  verificationPerson(); //To Select verification Person in Verification Info.//////
+  resetverificationinfoList(); //To Show Verification Info.//////
   // getLoanHistory();//to get loan history, as same as document history but here action buttons are changing
 }
+
+////////////////////////////// Verification Info START ///////////////////////////////////////////////////////
+$(document).on("click", "#verificationInfoBtn", function () {
+  let req_id = $("#req_id").val();
+  let cus_id = $("#cus_id").val();
+  let Communitcation_to_cus = $("#Communitcation_to_cus").val();
+  let verification_location = $("#verification_location").val();
+  let verify_remark = $("#verify_remark").val();
+  let verification_audio = $("#verification_audio")[0].files;
+  let verification_audio_upd = $("#verification_audio_upd").val();
+  let verificationInfoID = $("#verificationInfoID").val();
+
+  //Verification Person Multi select store
+  const person_list = personMultiselect.getValue()
+    .map(item => item.value)
+    .sort((a, b) => a - b)
+    .join(',');
+
+  if (Communitcation_to_cus != "" && person_list.length > 0 && verification_location != "" && (Communitcation_to_cus != '0' || verification_audio_upd != "" ||  verification_audio.length > 0) && req_id != "" && cus_id != "") {
+    // Using FormData to send file and other data
+    let formData = new FormData();
+    formData.append("Communitcation_to_cus", Communitcation_to_cus);
+    formData.append("verification_person", person_list);
+    formData.append("verification_location", verification_location);
+    formData.append("verify_remark", verify_remark);
+    formData.append("verification_audio_upd", verification_audio_upd);
+    formData.append("verificationInfoID", verificationInfoID);
+    formData.append("req_id", req_id);
+    formData.append("cus_id", cus_id);
+    for (let i = 0; i < verification_audio.length; i++) {
+      formData.append("verification_audio[]", verification_audio[i]); // Append the file
+    }
+
+    $.ajax({
+      url: "verificationFile/LoanCalculation/verification_info_submit.php",
+      type: "POST",
+      data: formData, // Use FormData here
+      cache: false,
+      contentType: false, // Important: Do not process contentType
+      processData: false, // Important: Do not process data
+      success: function (response) {
+        var insresult = response.includes("Inserted");
+        var updresult = response.includes("Updated");
+        if (insresult) {
+          $("#verificationinfoInsertOk").show();
+          setTimeout(function () {
+            $("#verificationinfoInsertOk").fadeOut("fast");
+          }, 2000);
+        } else if (updresult) {
+          $("#verificationinfoUpdateOk").show();
+          setTimeout(function () {
+            $("#verificationinfoUpdateOk").fadeOut("fast");
+          }, 2000);
+        } else {
+          $("#verificationinfoNotOk").show();
+          setTimeout(function () {
+            $("#verificationinfoNotOk").fadeOut("fast");
+          }, 2000);
+        }
+
+        resetVerificationInfo();
+      },
+    });
+
+    $("#communicationCheck, #verificationPersonCheck, #verificationLocCheck, #verificationAudioCheck").hide();
+    
+  } else {
+    if (Communitcation_to_cus == "") {
+      $("#communicationCheck").show();
+    } else {
+      $("#communicationCheck").hide();
+    }
+
+    if (person_list.length == 0) {
+      $("#verificationPersonCheck").show();
+    } else {
+      $("#verificationPersonCheck").hide();
+    }
+
+    if (verification_location == "") {
+      $("#verificationLocCheck").show();
+    } else {
+      $("#verificationLocCheck").hide();
+    }
+
+    if (Communitcation_to_cus == '0' || verification_audio_upd == "" ||  verification_audio.length == 0) {
+      $("#verificationAudioCheck").show();
+    } else {
+      $("#verificationAudioCheck").hide();
+    }
+    
+  }
+});
+
+function resetVerificationInfo() {
+  let req_id = $("#req_id").val();
+  $.ajax({
+    url: "verificationFile/LoanCalculation/verification_info_reset.php",
+    type: "POST",
+    data: { req_id },
+    cache: false,
+    success: function (html) {
+      $("#verificationInfoTable").empty().html(html);
+
+      // Clear selected verification persons
+      personMultiselect.removeActiveItems();
+      $("#Communitcation_to_cus, #verification_audio, #verification_audio_upd, #verification_location, #verify_remark, #verificationInfoID").val('');
+      $(".info_audio_file").empty();
+    },
+  });
+}
+
+$("body").on("click", "#verification_info_edit", function () {
+  let id = $(this).attr("value");
+
+  $.ajax({
+    url: "verificationFile/LoanCalculation/verification_info_edit.php",
+    type: "POST",
+    data: { id: id },
+    dataType: "json",
+    cache: false,
+    success: function (result) {
+      $("#verificationInfoID").val(result.id);
+      $("#Communitcation_to_cus").val(result.communication);
+      $("#verification_audio_upd").val(result.com_audio); 
+      $("#verification_location").val(result.verification_location);
+      $("#verify_remark").val(result.verify_remark);
+
+      (result.communication =='0') ? $('#verifyaudio').show() : $('#verifyaudio').hide();
+      personMultiselect.removeActiveItems();
+
+      const selectedPersons = result.verification_person
+        .split(',')
+        .map(id => id.trim())
+        .filter(id => id !== '');
+
+      personMultiselect.setChoiceByValue(selectedPersons);
+
+      let audioFiles = result.com_audio ? result.com_audio.split(",") : "";
+
+      let audioHtml = "";
+
+      (audioFiles.length > 0) && audioFiles.forEach(function (file) {
+
+          file = file.trim();
+
+          if (file !== "") {
+              audioHtml += `<a href="uploads/verification/verifyInfo_audio/${encodeURIComponent(file)}" target="_blank" style="color:#4ba39b;">${$("<div>").text(file).html()}</a>, `;
+          }
+
+      });
+
+      $(".info_audio_file").html(audioHtml);
+
+    },
+  });
+});
+
+$("body").on("click", "#verification_info_delete", function () {
+  var isok = confirm("Do you want delete this Verification Info?");
+  if (isok == false) {
+    return false;
+  } else {
+    var id = $(this).attr("value");
+
+    $.ajax({
+      url: "verificationFile/LoanCalculation/verification_info_delete.php",
+      type: "POST",
+      data: { id },
+      cache: false,
+      success: function (response) {
+        var delresult = response.includes("Deleted");
+        if (delresult) {
+          $("#verificationinfoDeleteOk").show();
+          setTimeout(function () {
+            $("#verificationinfoDeleteOk").fadeOut("fast");
+          }, 2000);
+        } else {
+          $("#verificationinfoDeleteNotOk").show();
+          setTimeout(function () {
+            $("#verificationinfoDeleteNotOk").fadeOut("fast");
+          }, 2000);
+        }
+
+        resetVerificationInfo();
+      },
+    });
+  }
+});
+
+function resetverificationinfoList() {
+  let req_id = $("#req_id").val();
+  $.ajax({
+    url: "verificationFile/LoanCalculation/verification_info_list.php",
+    type: "POST",
+    data: { req_id },
+    cache: false,
+    success: function (html) {
+      $("#VerificationResetTable").empty().html(html);
+    },
+  });
+}
+
+////////////////////////////// Verification Info END ///////////////////////////////////////////////////////
 
 $("#loan_category").change(function () {
   var loan_cat = $(this).val();
@@ -5237,42 +5444,25 @@ function getUserBasedLoanCategory() {
       type: "post",
       cache: false,
       success: function (response) {
-        $("#loan_category").empty();
-        $("#loan_category").append(
-          "<option value='' >Select Loan Category</option>"
-        );
+        $("#loan_category").empty().append("<option value=''>Select Loan Category</option>");
         for (var i = 0; i < response.length; i++) {
           var selected = "";
           if (loan_category_upd == "" || loan_category_upd == undefined) {
             //if update is not available, then only use on load value of loan category
-            if (
-              loan_category != undefined &&
-              loan_category != "" &&
-              loan_category == response[i]["loan_category_id"]
-            ) {
+            if (loan_category != undefined && loan_category != "" && loan_category == response[i]["loan_category_id"]) {
               selected = "selected";
               getSubCategory(response[i]["loan_category_id"]);
             }
           } else {
-            if (
-              loan_category_upd != undefined &&
-              loan_category_upd != "" &&
-              loan_category_upd == response[i]["loan_category_id"]
-            ) {
+            if (loan_category_upd != undefined && loan_category_upd != "" && loan_category_upd == response[i]["loan_category_id"]) {
               selected = "selected";
               getSubCategory(response[i]["loan_category_id"]);
             }
           }
 
-          $("#loan_category").append(
-            "<option value='" +
-            response[i]["loan_category_id"] +
-            "' " +
-            selected +
-            " >" +
-            response[i]["loan_category_name"] +
-            " </option>"
-          );
+          let disabled = (response[i]["loan_category_status"] == "1") ? "disabled" : "";
+
+          $("#loan_category").append(`<option value='${response[i]["loan_category_id"]}' ${selected} ${disabled} >${response[i]["loan_category_name"]}</option>`);
         }
         resolve();
       },
@@ -6667,9 +6857,17 @@ function loan_calc_validation() {
   var due_start_from = $("#due_start_from").val();
   var maturity_month = $("#maturity_month").val();
   var collection_method = $("#collection_method").val();
-  var Communitcation_to_cus = $("#Communitcation_to_cus").val();
-  var verification_location = $("#verification_location").val();
+  var agent_name = $("#agent_name").val();
   var validation = true;
+
+  let verificationCnt = $("#verification_info_listtable").DataTable().rows().count();
+  if (verificationCnt == 0) {
+    event.preventDefault();
+    $("#verification_infoCheck").show();
+    validation = false;
+  } else {
+    $("#verification_infoCheck").hide();
+  }
 
   var responsible = $("#loan_responsible").val();
   if (responsible == "" && $(".responsible").css("display") != "none") {
@@ -6678,44 +6876,6 @@ function loan_calc_validation() {
     validation = false;
   } else {
     $("#loanResponsibleCheck").hide();
-  }
-
-  //Verification Person Multi select store
-  var person_list = personMultiselect.getValue();
-  var person = "";
-  for (var i = 0; i < person_list.length; i++) {
-    if (i > 0) {
-      person += ",";
-    }
-    person += person_list[i].value;
-  }
-  var arr = person.split(",");
-  arr.sort(function (a, b) {
-    return a - b;
-  });
-  var sortedStr = arr.join(",");
-  $("#verifyPerson").val(sortedStr);
-
-  if (Communitcation_to_cus == "") {
-    event.preventDefault();
-    $("#communicationCheck").show();
-    validation = false;
-  } else {
-    $("#communicationCheck").hide();
-  }
-  if (person_list.length == 0) {
-    event.preventDefault();
-    $("#verificationPersonCheck").show();
-    validation = false;
-  } else {
-    $("#verificationPersonCheck").hide();
-  }
-  if (verification_location == "") {
-    event.preventDefault();
-    $("#verificationLocCheck").show();
-    validation = false;
-  } else {
-    $("#verificationLocCheck").hide();
   }
 
   if (cus_id_loan == "") {
@@ -6729,6 +6889,19 @@ function loan_calc_validation() {
     });
     event.preventDefault();
     validation = false;
+  }
+  
+  const agentSelected = agent_name !== "";
+  const specialCategories = ['1', '2', '4'];
+  const categorySelected = loan_category !== "";
+  const isSpecialCategory = specialCategories.includes(String(loan_category));
+
+  if ((agentSelected && (!categorySelected || !isSpecialCategory)) || (!agentSelected && (!categorySelected || isSpecialCategory))) {
+    $("#loancatCheck").show();
+    event.preventDefault();
+    validation = false;
+  } else {
+    $("#loancatCheck").hide();
   }
 
   if (loan_category == "") {

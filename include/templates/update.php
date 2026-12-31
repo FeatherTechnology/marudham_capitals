@@ -38,6 +38,11 @@ if (isset($_POST['submit_reminder_call']) && $_POST['submit_reminder_call'] != '
 }
 
 //////////////////////// Customer Profile Info ///////////////////////////////
+$summary = $userObj->getCustomerSummary($mysqli, $idupd);
+foreach($summary as $key=>$val){
+    $$key = $val;
+}
+
 $getCustomerReg = $userObj->getCustomerRegister($mysqli, $idupd);
 if (sizeof($getCustomerReg) > 0) {
 	for ($i = 0; $i < sizeof($getCustomerReg); $i++) {
@@ -66,18 +71,6 @@ if (sizeof($getCustomerReg) > 0) {
 		$occupation_type		= $getCustomerReg['occupation_type'];
 		$occupation				= $getCustomerReg['occupation'];
 		$pic					= $getCustomerReg['cus_pic'];
-		$how_to_know 			= $getCustomerReg['how_to_know'];
-		$loan_count 			= $getCustomerReg['loan_count'];
-		$first_loan_date 		= $getCustomerReg['first_loan_date'];
-		$travel_with_company 	= $getCustomerReg['travel_with_company'];
-		$monthly_income 		= $getCustomerReg['monthly_income'];
-		$income_date 		= $getCustomerReg['income_date'];
-		$other_income 			= $getCustomerReg['other_income'];
-		$support_income 		= $getCustomerReg['support_income'];
-		$commitment 			= $getCustomerReg['commitment'];
-		$monthly_due_capacity 	= $getCustomerReg['monthly_due_capacity'];
-		$loan_limit 			= $getCustomerReg['loan_limit'];
-		$about_customer 		= $getCustomerReg['about_customer'];
 		$reminder_call 		= $getCustomerReg['reminder_call'];
 		$mark_as_spam 		= $getCustomerReg['mark_as_spam'];
 		$residential_type 		= $getCustomerReg['residential_type'];
@@ -1882,55 +1875,29 @@ if (sizeof($getCustomerReg) > 0) {
 
 								<!-- ///////////////////////////////////////////////// Verification Info START ///////////////////////////////////////////////////////////// -->
 								<div class="card">
-									<div class="card-header"> Verfication Info <span style="font-weight:bold"></span></div>
+									<div class="card-header"> Verification info <span class="required">&nbsp;*</span>
+										<button type="button" class="btn btn-primary" id="verification_info_add" name="verification_info_add" data-toggle="modal" data-target=".addVerificationInfo" style="padding: 5px 35px; float: right;" tabindex='14' onclick="resetVerificationInfo();verificationPerson();"><span class="icon-add"></span></button>
+									</div>
+									<span class="text-danger" style='display:none' id='verification_infoCheck'>Please Fill Verification Info </span>
 									<div class="card-body">
+
 										<div class="row">
 
-											<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
-												<div class="form-group">
-													<label for="Communitcation">Communitcation</label><span class="required">&nbsp;*</span>
-													<select type="text" class="form-control" name="Communitcation_to_cus" id="Communitcation_to_cus" tabindex='14'>
-														<option value=""> Select Communication </option>
-														<option value="0"> Phone </option>
-														<option value="1"> Direct </option>
-													</select>
-												</div>
-											</div>
-
-											<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 verify_audio_div">
-												<div class="form-group">
-													<label for="Communitcation"> Audio </label>
-													<input type="hidden" id="verification_audio_upd" name="verification_audio_upd" value="">
-													<input type="file" class="form-control" name="verification_audio[]" id="verification_audio" accept=".mp3,audio/*" tabindex="15" multiple>
-													<span id="audio_files"></span>
-												</div>
-											</div>
-
-											<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
-												<div class="form-group">
-													<label for="Verificationperson">Verification person</label> <span class="required">&nbsp;*</span>
-													<input type="hidden" id="verifyPerson" name="verifyPerson">
-													<select type="text" class="form-control" name="verification_person" id="verification_person" multiple tabindex='16'>
-														<option value=""> Select Verification Person </option>
-													</select>
-												</div>
-											</div>
-
-											<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
-												<div class="form-group">
-													<label for="Verificationlocation">Verification location</label> <span class="required">&nbsp;*</span>
-													<select type="text" class="form-control" name="verification_location" id="verification_location" tabindex='17'>
-														<option value=""> Select Verification location </option>
-														<option value="0"> On Spot </option>
-														<option value="1"> Customer Spot </option>
-													</select>
-												</div>
-											</div>
-
-											<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
-												<div class="form-group">
-													<label for="verify_remark">Remarks</label>
-													<input type="text" class="form-control" name="verify_remark" id="verify_remark" tabindex="18">
+											<div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+												<div class="form-group table-responsive" id="VerificationResetTable">
+													<table class="table custom-table modalTable">
+														<thead>
+															<tr>
+																<th width="50"> S.No </th>
+																<th> Communication </th>
+																<th> Audio </th>
+																<th> Verification Person </th>
+																<th> Verification Location </th>
+																<th> Remarks </th>
+															</tr>
+														</thead>
+														<tbody></tbody>
+													</table>
 												</div>
 											</div>
 
@@ -3790,4 +3757,125 @@ if (sizeof($getCustomerReg) > 0) {
 		</div>
 	</div>
 </div>
+
+<!-- ////////////////////////////////////////////////////////// Verification Info Modal Start ////////////////////////////////////////////////////////////// -->
+<div class="modal fade addVerificationInfo" tabindex="-1" role="dialog">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content" style="background-color: white">
+			<div class="modal-header">
+				<h5 class="modal-title" id="myLargeModalLabel">Add Verification Info</h5>
+				<button type="button" class="close" data-dismiss="modal" onclick="resetverificationinfoList()">
+					<span aria-hidden="true">&times;</span>
+				</button>
+			</div>
+			<div class="modal-body">
+				<!-- alert messages -->
+				<div id="verificationinfoInsertOk" class="successalert"> Verification Info Added Successfully
+					<span class="custclosebtn" onclick="this.parentElement.style.display='none';"><span class="icon-squared-cross"></span></span>
+				</div>
+
+				<div id="verificationinfoUpdateok" class="successalert"> Verification Info Updated Succesfully! 
+					<span class="custclosebtn" onclick="this.parentElement.style.display='none';"><span class="icon-squared-cross"></span></span>
+				</div>
+
+				<div id="verificationinfoNotOk" class="unsuccessalert"> Something Went Wrong! 
+					<span class="custclosebtn" onclick="this.parentElement.style.display='none';"><span class="icon-squared-cross"></span></span>
+				</div>
+
+				<div id="verificationinfoDeleteOk" class="unsuccessalert"> Verification Info Deleted
+					<span class="custclosebtn" onclick="this.parentElement.style.display='none';"><span class="icon-squared-cross"></span></span>
+				</div>
+
+				<div id="verificationinfoDeleteNotOk" class="unsuccessalert"> Verification Info not Deleted 
+					<span class="custclosebtn" onclick="this.parentElement.style.display='none';"><span class="icon-squared-cross"></span></span>
+				</div>
+
+				<br />
+
+				<div class="row">
+
+					<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+						<div class="form-group">
+							<label for="verification_person"> Verification person </label> <span class="required">*</span>
+							<select type="text" class="form-control" name="verification_person" id="verification_person" multiple tabindex="1">
+								<option value=""> Select Verification Person </option>
+							</select>
+							<span class="text-danger" style='display:none' id='verificationPersonCheck'>Please Select Verification Person</span>
+						</div>
+					</div>
+
+					<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+						<div class="form-group">
+							<label for="Communitcation_to_cus"> Communitcation </label> <span class="required">*</span>
+							<select type="text" class="form-control" name="Communitcation_to_cus" id="Communitcation_to_cus" tabindex="2">
+								<option value=""> Select Communication </option>
+								<option value="0"> Phone </option>
+								<option value="1"> Direct </option>
+							</select>
+							<span class="text-danger" style='display:none' id='communicationCheck'>Please Select communication</span>
+						</div>
+					</div>
+
+					<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12" id="verifyaudio" style="display:none">
+						<div class="form-group">
+							<label for="verification_audio_upd"> Audio </label>
+							<input type="hidden" id="verification_audio_upd" name="verification_audio_upd" value="">
+							<input type="file" class="form-control" name="verification_audio[]" id="verification_audio" accept=".mp3,audio/*" tabindex="3" multiple>
+							<span class="info_audio_file"></span>
+							<span class="text-danger" style='display:none' id='verificationAudioCheck'>Please Select Audio</span>
+						</div>
+					</div>
+
+					<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+						<div class="form-group">
+							<label for="verification_location"> Verification location </label> <span class="required">*</span>
+							<select type="text" class="form-control" name="verification_location" id="verification_location" tabindex="4">
+								<option value=""> Select Verification location </option>
+								<option value="0"> On Spot </option>
+								<option value="1"> Customer Spot </option>
+							</select>
+							<span class="text-danger" style='display:none' id='verificationLocCheck'>Please Select Verification Location</span>
+						</div>
+					</div>
+
+					<div class="col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12">
+						<div class="form-group">
+							<label for="verify_remark">Remarks</label>
+							<input type="text" class="form-control" id="verify_remark" name="verify_remark" value="" tabindex="5" placeholder="Enter Remarks" pattern="[a-zA-Z\s]+">
+						</div>
+					</div>
+
+					<div class="col-xl-2 col-lg-2 col-md-6 col-sm-4 col-12">
+						<input type="hidden" name="verificationInfoID" id="verificationInfoID">
+						<button type="button" tabindex="6" name="verificationInfoBtn" id="verificationInfoBtn" class="btn btn-primary" style="margin-top: 19px;">Submit</button>
+					</div>
+
+				</div>
+				</br>
+
+				<div id="verificationInfoTable" style="overflow-x: scroll;">
+					<table class="table custom-table modalTable">
+						<thead>
+							<tr>
+								<th width="50"> S.No </th>
+								<th> Verification Person </th>
+								<th> Communication </th>
+								<th> Audio </th>
+								<th> Verification Location </th>
+								<th> Remarks </th>
+								<th> ACTION </th>
+							</tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-dismiss="modal" onclick="resetverificationinfoList()" tabindex="7">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- ////////////////////////////////////////////////////////// Verification Info Modal END ////////////////////////////////////////////////////////////// -->
+ 
 <?php require_once __DIR__ . "/../common/fingerprintlibrary.php"; ?>

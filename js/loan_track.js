@@ -48,13 +48,12 @@ $(document).ready(function () {
                 viewCusOnClick();
             })
         }
-    })
+    });
 
     $('#close_btn').click(function () {
-        $('.loanlist_card, #close_btn').hide(); $('#loanTrackDiv table tbody').empty();$('#loan_track_title').text('Loan Track');
-        $('#customer_list_card, #search_card').show();
-    })
-})
+        $('.loanlist_card, #close_btn').hide(); $('#loanTrackDiv table tbody').empty(); $('#loan_track_title').text('Loan Track'); $('#customer_list_card, #search_card').show();
+    });
+});
 
 function validate() {
     let cus_id = $('#cus_id').val(); cus_id = cus_id.replace(/\s+/g, '');//removes spaces in adhar number
@@ -78,61 +77,12 @@ function viewCusOnClick() {
     $('.view_cust').off('click').click(function () {
         $('#loanListTableDiv').empty();
         let cus_id = $(this).data('cusid');
-        callresetCustomerStatus(cus_id, function () {
-            showOverlay(); //loader start
-            var pending_sts = $('#pending_sts').val();
-            var od_sts = $('#od_sts').val();
-            var due_nil_sts = $('#due_nil_sts').val();
-            var closed_sts = $('#closed_sts').val()
-            var bal_amt = $('#bal_amt').val()
-            $.post("loanTrackFile/getCustomerLoanList.php", { cus_id, pending_sts, od_sts, due_nil_sts, closed_sts, bal_amt }, function (response) {
-                $('#loanListTableDiv').html(response);
-                $('.loanlist_card, #close_btn').show();
-                $('#customer_list_card, #search_card').hide();
-                hideOverlay();
-            });
-        }); //this function will give the customer's status like pending od current
+        $.post("loanTrackFile/getCustomerLoanList.php", { cus_id }, function (response) {
+            $('#loanListTableDiv').html(response);
+            $('.loanlist_card, #close_btn').show();
+            $('#customer_list_card, #search_card').hide();
+        });
     });
-}
-
-function callresetCustomerStatus(cus_id, callback) {
-    //To get loan sub Status
-    var pending_arr = [];
-    var od_arr = [];
-    var due_nil_arr = [];
-    var closed_arr = [];
-    var balAmnt = [];
-    $.ajax({
-        url: 'collectionFile/resetCustomerStatus.php',
-        data: {
-            'cus_id': cus_id
-        },
-        dataType: 'json',
-        type: 'post',
-        cache: false,
-        success: function (response) {
-            if (response.length != 0) {
-                let pendingCnt = (response['pending_customer']) ? response['pending_customer'].length : 0;
-                for (var i = 0; i < pendingCnt; i++) {
-                    pending_arr[i] = response['pending_customer'][i]
-                    od_arr[i] = response['od_customer'][i]
-                    due_nil_arr[i] = response['due_nil_customer'][i]
-                    closed_arr[i] = response['closed_customer'][i]
-                    balAmnt[i] = response['balAmnt'][i]
-                }
-                var pending_sts = pending_arr.join(',');
-                $('#pending_sts').val(pending_sts);
-                var od_sts = od_arr.join(',');
-                $('#od_sts').val(od_sts);
-                var due_nil_sts = due_nil_arr.join(',');
-                $('#due_nil_sts').val(due_nil_sts);
-                var closed_sts = closed_arr.join(',');
-                $('#closed_sts').val(closed_sts);
-                var bal_amt = balAmnt.join(',');
-                $('#bal_amt').val(bal_amt);
-            };
-        }
-    }).then(callback());
 }
 
 function customerStatusOnClickEvents() {
@@ -141,18 +91,20 @@ function customerStatusOnClickEvents() {
         let req_id = $(this).data('reqid');
         // window.location.href = 'due_followup_info&upd='+req_id+'&pgeView=1';
         window.open('due_followup_info&upd=' + req_id + '&pgeView=1', '_blank');
-    })
+    });
+
     //Documentaion
     $('.documentation').off('click').click(function () {
         let req_id = $(this).data('reqid');
         // window.location.href = 'due_followup_info&upd='+req_id+'&pgeView=2';
         window.open('due_followup_info&upd=' + req_id + '&pgeView=2', '_blank');
-    })
+    });
+
     //Loan Calculation
     $('.loan-calc').off('click').click(function () {
         let req_id = $(this).data('reqid');
         window.open('due_followup_info&upd=' + req_id + '&pgeView=3', '_blank');
-    })
+    });
 
     $('.due-chart').off('click').click(function () {
         let req_id = $(this).attr('value');
@@ -190,7 +142,7 @@ function customerStatusOnClickEvents() {
                 })
             })
         })
-    })
+    });
 
     $('.penalty-chart').off('click').click(function () {
         let req_id = $(this).attr('value');
@@ -206,12 +158,13 @@ function customerStatusOnClickEvents() {
                 penaltyChartList(req_id, cus_id); //To show Penalty List.
             }
         })
-    })
+    });
 
     $('.coll-charge-chart').off('click').click(function () {
         var req_id = $(this).attr('value');
         collectionChargeChartList(req_id) //To Show Fine Chart List
-    })
+    });
+
     //Commitment chart
     $('.commitment-chart').off('click').click(function () {
         let req_id = $(this).data('reqid');
@@ -219,27 +172,26 @@ function customerStatusOnClickEvents() {
         $.post('followupFiles/dueFollowup/getCommitmentChart.php', { cus_id, req_id }, function (html) {
             $('#commChartDiv').empty().html(html);
         })
-    })
+    });
 
-    $('.track-btn').off('click');
-    $(document).on('click', '.track-btn', function () {
+    $('.track-btn').off('click').click(function () {
         let req_id = $(this).attr('data-req_id');
         let loan_id = $(this).attr('data-loan_id');
         $('#loan_track_title').text('Loan Track');
         $.post('loanTrackFile/getTrackDetails.php', { 'req_id': req_id }, function (response) {
             $('#loanTrackDiv').empty().html(response);
             $('#loan_track_title').append(' - Loan Id : ' + loan_id);
-        })
+
+            $('.stage-detail').off('click').click(function () {
+                let req_id = $(this).attr('data-req_id');
+                let stage = $(this).attr('data-stage');
+                $.post('loanTrackFile/getStageDetails.php', { 'req_id': req_id, 'stage': stage }, function (res) {
+                    $('#stageDetailsDiv').empty().html(res);
+                })
+            });
+        });
     });
 
-    $('.stage-detail').off('click');
-    $(document).on('click', '.stage-detail', function () {
-        let req_id = $(this).attr('data-req_id');
-        let stage = $(this).attr('data-stage');
-        $.post('loanTrackFile/getStageDetails.php', { 'req_id': req_id, 'stage': stage }, function (res) {
-            $('#stageDetailsDiv').empty().html(res);
-        })
-    });
 }
 
 //Due Chart List
@@ -271,11 +223,11 @@ function penaltyChartList(req_id, cus_id) {
         type: 'post',
         cache: false,
         success: function (response) {
-            $('#penaltyChartTableDiv').empty()
-            $('#penaltyChartTableDiv').html(response)
+            $('#penaltyChartTableDiv').empty().html(response);
         }
     });//Ajax End.
 }
+
 //Fine Chart
 function collectionChargeChartList(req_id) {
     $.ajax({
@@ -284,8 +236,7 @@ function collectionChargeChartList(req_id) {
         type: 'post',
         cache: false,
         success: function (response) {
-            $('#collectionChargeDiv').empty()
-            $('#collectionChargeDiv').html(response)
+            $('#collectionChargeDiv').empty().html(response);
         }
     });//Ajax End.
 }

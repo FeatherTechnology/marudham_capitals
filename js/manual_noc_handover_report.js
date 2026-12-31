@@ -21,12 +21,11 @@ $(document).off("click", ".manual-noc-handover").on("click", ".manual-noc-handov
 
                     if (response.includes('Successfully')) {
 
-                        swalSuccess('Success', 'Submitted Successfully')
-                            .then(function (res) {
-                                if (res.isConfirmed) {
-                                    location.reload();
-                                }
-                            });
+                        swalSuccess('Success', 'Submitted Successfully').then(function (res) {
+                            if (res.isConfirmed) {
+                                location.reload();
+                            }
+                        });
 
                     } else {
                         swalError('Error', 'Error While Updating');

@@ -12,7 +12,7 @@ if (isset($_POST['autogen_cus_id'])) {
 
 $records = [];
 
-$result = $connect->query("SELECT autogen_cus_id, customer_name, dob, age, gender, state, district, taluk, area, sub_area, address, mobile1, mobile2, father_name, mother_name, marital, spouse, occupation_type, occupation, loan_limit, pic, mark_as_spam FROM customer_register WHERE $where");
+$result = $connect->query("SELECT autogen_cus_id, cus_id, customer_name, dob, age, gender, state, district, taluk, area, sub_area, address, mobile1, mobile2, father_name, mother_name, marital, spouse, occupation_type, occupation, pic, mark_as_spam FROM customer_register WHERE $where");
 if ($result->rowCount() > 0) {
     $row = $result->fetch();
 
@@ -35,11 +35,17 @@ if ($result->rowCount() > 0) {
     $records['spouse'] = $row['spouse'];
     $records['occupation_type'] = $row['occupation_type'];
     $records['occupation'] = $row['occupation'];
-    $records['loan_limit'] = $row['loan_limit'];
     $records['pic'] = $row['pic'];
     $records['mark_as_spam'] = $row['mark_as_spam'];
 
     $records['message'] = "Existing";
+
+    $cusId = $records['cus_id'];
+    $sql = $connect->query("SELECT loan_limit FROM customer_profile WHERE cus_id = $cusId ORDER BY id DESC LIMIT 1");
+    if ($sql->rowCount() > 0) {
+        $info = $sql->fetch();
+        $records['loan_limit'] = $info['loan_limit'];
+    }
 
     $subArea = $records['sub_area'];
     $grpList = $connect->query("SELECT agm.group_name FROM area_group_mapping_sub_area agmsa 

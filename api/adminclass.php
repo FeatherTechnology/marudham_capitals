@@ -4659,7 +4659,7 @@ class admin
 		if (isset($_POST['agent']) && $_POST['agent'] != '') {
 			$agent = $_POST['agent'];
 		}else if(isset($_POST['ag_id_upd']) && $_POST['ag_id_upd'] != ''){
-				$agent = $_POST['ag_id_upd'];
+			$agent = $_POST['ag_id_upd'];
 		}
 		$responsible = '';
 		if (isset($_POST['responsible'])) {
@@ -5210,8 +5210,7 @@ class admin
 			$qry = $mysqli->query("SELECT req_id From customer_profile where req_id = $req_id");
 			if ($qry->num_rows == 0) {
 				//this will filter out duplication entry in customer profile table
-				$insertQry = "INSERT INTO `customer_profile`( `req_id`, `cus_id`, `cus_name`, `gender`, `dob`, `age`, `blood_group`, `mobile1`, `mobile2`, `whatsapp`,`cus_pic`, `guarentor_name`, `guarentor_relation`, `guarentor_photo`, `cus_type`, `cus_exist_type`, `residential_type`, `residential_details`, `residential_address`, `residential_native_address`, `occupation_type`, `occupation_details`, `occupation_income`, `occupation_address`, `dow`, `abt_occ`, `area_confirm_type`, `area_confirm_state`, `area_confirm_district`, `area_confirm_taluk`, `area_confirm_area`, `area_confirm_subarea`,`latlong` , `area_group`, `area_line`, `cus_status`, `insert_login_id`,`created_date`) VALUES('" . strip_tags($req_id) . "','" . strip_tags($cus_id) . "','" . strip_tags($cus_name) . "','" . strip_tags($gender) . "','" . strip_tags($dob) . "', '" . strip_tags($age) . "', '" . strip_tags($bloodGroup) . "', '" . strip_tags($mobile1) . "','" . strip_tags($mobile2) . "','" . strip_tags($whatsapp_no) . "','" . strip_tags($pic_req) . "','" . strip_tags($guarentor_name) . "', '" . strip_tags($guarentor_relationship) . "', '" . strip_tags($guarentor) . "', '" . strip_tags($cus_type) . "',
-				'" . strip_tags($cus_exist_type) . "','" . strip_tags($cus_res_type) . "','" . strip_tags($cus_res_details) . "','" . strip_tags($cus_res_address) . "', '" . strip_tags($cus_res_native) . "', '" . strip_tags($cus_occ_type) . "','" . strip_tags($cus_occ_detail) . "','" . strip_tags($cus_occ_income) . "','" . strip_tags($cus_occ_address) . "','" . strip_tags($cus_occ_dow) . "','" . strip_tags($cus_occ_abt) . "','" . strip_tags($area_cnfrm) . "','" . strip_tags($state) . "','" . strip_tags($district) . "','" . strip_tags($taluk) . "','" . strip_tags($area) . "','" . strip_tags($sub_area) . "','" . strip_tags($latlong) . "','" . strip_tags($area_group) . "','" . strip_tags($area_line) . "','10','" . $userid . "',current_timestamp() )";
+				$insertQry = "INSERT INTO `customer_profile`( `req_id`, `cus_id`, `cus_name`, `gender`, `dob`, `age`, `blood_group`, `mobile1`, `mobile2`, `whatsapp`,`cus_pic`, `guarentor_name`, `guarentor_relation`, `guarentor_photo`, `cus_type`, `cus_exist_type`, `residential_type`, `residential_details`, `residential_address`, `residential_native_address`, `occupation_type`, `occupation_details`, `occupation_income`, `occupation_address`, `dow`, `abt_occ`, `area_confirm_type`, `area_confirm_state`, `area_confirm_district`, `area_confirm_taluk`, `area_confirm_area`, `area_confirm_subarea`, `latlong` , `area_group`, `area_line`, `how_to_know`, `loan_count`, `first_loan_date`, `travel_with_company`, `monthly_income`, `income_date`, `other_income`, `support_income`, `commitment`, `monthly_due_capacity`, `loan_limit`, `about_customer`, `cus_status`, `insert_login_id`, `created_date`) VALUES('" . strip_tags($req_id) . "', '" . strip_tags($cus_id) . "', '" . strip_tags($cus_name) . "', '" . strip_tags($gender) . "', '" . strip_tags($dob) . "', '" . strip_tags($age) . "', '" . strip_tags($bloodGroup) . "', '" . strip_tags($mobile1) . "', '" . strip_tags($mobile2) . "', '" . strip_tags($whatsapp_no) . "', '" . strip_tags($pic_req) . "', '" . strip_tags($guarentor_name) . "', '" . strip_tags($guarentor_relationship) . "', '" . strip_tags($guarentor) . "', '" . strip_tags($cus_type) . "', '" . strip_tags($cus_exist_type) . "', '" . strip_tags($cus_res_type) . "', '" . strip_tags($cus_res_details) . "', '" . strip_tags($cus_res_address) . "', '" . strip_tags($cus_res_native) . "', '" . strip_tags($cus_occ_type) . "', '" . strip_tags($cus_occ_detail) . "', '" . strip_tags($cus_occ_income) . "', '" . strip_tags($cus_occ_address) . "', '" . strip_tags($cus_occ_dow) . "', '" . strip_tags($cus_occ_abt) . "', '" . strip_tags($area_cnfrm) . "', '" . strip_tags($state) . "', '" . strip_tags($district) . "', '" . strip_tags($taluk) . "', '" . strip_tags($area) . "', '" . strip_tags($sub_area) . "', '" . strip_tags($latlong) . "', '" . strip_tags($area_group) . "', '" . strip_tags($area_line) . "', '" . strip_tags($cus_how_know) . "', '" . strip_tags($cus_loan_count) . "', '" . strip_tags($cus_frst_loanDate) . "', '" . strip_tags($cus_travel_cmpy) . "', '" . strip_tags($cus_monthly_income) . "', '" . strip_tags($income_date) . "', '" . strip_tags($cus_other_income) . "', '" . strip_tags($cus_support_income) . "', '" . strip_tags($cus_Commitment) . "', '" . strip_tags($cus_monDue_capacity) . "', '" . strip_tags($cus_loan_limit) . "', '" . strip_tags($about_cus) . "', '10', '" . $userid . "', current_timestamp() )";
 				$insresult = $mysqli->query($insertQry) or die("Error " . $mysqli->error);
 
 				$insertQry = "UPDATE request_creation set cus_status = 10,updated_date=now() where req_id ='" . strip_tags($req_id) . "' ";
@@ -5222,7 +5221,7 @@ class admin
 			}
 		} else {
 
-			$cusUpd = "UPDATE `customer_profile` SET `req_id`='" . strip_tags($req_id) . "',`cus_id`='" . strip_tags($cus_id) . "',`cus_name`='" . strip_tags($cus_name) . "',`gender`='" . strip_tags($gender) . "',`dob`='" . strip_tags($dob) . "',`age`='" . strip_tags($age) . "',`blood_group`='" . strip_tags($bloodGroup) . "',`mobile1`='" . strip_tags($mobile1) . "',`mobile2`='" . strip_tags($mobile2) . "',`whatsapp`='" . strip_tags($whatsapp_no) . "',`cus_pic`='" . strip_tags($pic_req) . "',`guarentor_name`='" . strip_tags($guarentor_name) . "',`guarentor_relation`='" . strip_tags($guarentor_relationship) . "',`guarentor_photo`='" . strip_tags($guarentor) . "',`cus_type`='" . strip_tags($cus_type) . "',`cus_exist_type`='" . strip_tags($cus_exist_type) . "',`residential_type`='" . strip_tags($cus_res_type) . "',`residential_details`='" . strip_tags($cus_res_details) . "',`residential_address`='" . strip_tags($cus_res_address) . "',`residential_native_address`='" . strip_tags($cus_res_native) . "',`occupation_type`='" . strip_tags($cus_occ_type) . "',`occupation_details`='" . strip_tags($cus_occ_detail) . "',`occupation_income`='" . strip_tags($cus_occ_income) . "',`occupation_address`='" . strip_tags($cus_occ_address) . "',`dow`='" . strip_tags($cus_occ_dow) . "',`abt_occ`='" . strip_tags($cus_occ_abt) . "',`area_confirm_type`='" . strip_tags($area_cnfrm) . "',`area_confirm_state`='" . strip_tags($state) . "',`area_confirm_district`='" . strip_tags($district) . "',`area_confirm_taluk`='" . strip_tags($taluk) . "',`area_confirm_area`='" . strip_tags($area) . "',`area_confirm_subarea`='" . strip_tags($sub_area) . "',`latlong`='" . strip_tags($latlong) . "',`area_group`='" . strip_tags($area_group) . "',`area_line`='" . strip_tags($area_line) . "',`update_login_id`='" . $userid . "',`updated_date`= now() WHERE `id`='" . strip_tags($cus_Tableid) . "' ";
+			$cusUpd = "UPDATE `customer_profile` SET `req_id`='" . strip_tags($req_id) . "',`cus_id`='" . strip_tags($cus_id) . "',`cus_name`='" . strip_tags($cus_name) . "',`gender`='" . strip_tags($gender) . "',`dob`='" . strip_tags($dob) . "',`age`='" . strip_tags($age) . "',`blood_group`='" . strip_tags($bloodGroup) . "',`mobile1`='" . strip_tags($mobile1) . "',`mobile2`='" . strip_tags($mobile2) . "',`whatsapp`='" . strip_tags($whatsapp_no) . "',`cus_pic`='" . strip_tags($pic_req) . "',`guarentor_name`='" . strip_tags($guarentor_name) . "',`guarentor_relation`='" . strip_tags($guarentor_relationship) . "',`guarentor_photo`='" . strip_tags($guarentor) . "',`cus_type`='" . strip_tags($cus_type) . "',`cus_exist_type`='" . strip_tags($cus_exist_type) . "',`residential_type`='" . strip_tags($cus_res_type) . "',`residential_details`='" . strip_tags($cus_res_details) . "',`residential_address`='" . strip_tags($cus_res_address) . "',`residential_native_address`='" . strip_tags($cus_res_native) . "',`occupation_type`='" . strip_tags($cus_occ_type) . "',`occupation_details`='" . strip_tags($cus_occ_detail) . "',`occupation_income`='" . strip_tags($cus_occ_income) . "',`occupation_address`='" . strip_tags($cus_occ_address) . "',`dow`='" . strip_tags($cus_occ_dow) . "',`abt_occ`='" . strip_tags($cus_occ_abt) . "',`area_confirm_type`='" . strip_tags($area_cnfrm) . "',`area_confirm_state`='" . strip_tags($state) . "',`area_confirm_district`='" . strip_tags($district) . "',`area_confirm_taluk`='" . strip_tags($taluk) . "',`area_confirm_area`='" . strip_tags($area) . "',`area_confirm_subarea`='" . strip_tags($sub_area) . "',`latlong`='" . strip_tags($latlong) . "',`area_group`='" . strip_tags($area_group) . "',`area_line`='" . strip_tags($area_line) . "', `how_to_know`='" . strip_tags($cus_how_know) . "', `loan_count`='" . strip_tags($cus_loan_count) . "', `first_loan_date`='" . strip_tags($cus_frst_loanDate) . "', `travel_with_company`='" . strip_tags($cus_travel_cmpy) . "', `monthly_income`='" . strip_tags($cus_monthly_income) . "', `income_date`='" . strip_tags($income_date) . "', `other_income`='" . strip_tags($cus_other_income) . "', `support_income`='" . strip_tags($cus_support_income) . "', `commitment`='" . strip_tags($cus_Commitment) . "', `monthly_due_capacity`='" . strip_tags($cus_monDue_capacity) . "', `loan_limit`='" . strip_tags($cus_loan_limit) . "', `about_customer`='" . strip_tags($about_cus) . "', `update_login_id`='" . $userid . "',`updated_date`= now() WHERE `id`='" . strip_tags($cus_Tableid) . "' ";
 
 			$updateCus = $mysqli->query($cusUpd) or die("Error " . $mysqli->error);
 
@@ -5230,7 +5229,7 @@ class admin
 			$insresult = $mysqli->query($insertQry) or die("Error " . $mysqli->error);
 		}
 
-		$updateCus = "UPDATE `customer_register` SET  `cus_id`='" . strip_tags($cus_id) . "',`customer_name`='" . strip_tags($cus_name) . "',`gender`='" . strip_tags($gender) . "',`dob`='" . strip_tags($dob) . "',`age`='" . strip_tags($age) . "',`blood_group`='" . strip_tags($bloodGroup) . "',`mobile1`='" . strip_tags($mobile1) . "', `mobile2`='" . strip_tags($mobile2) . "',`whatsapp`='" . strip_tags($whatsapp_no) . "',`pic`='" . strip_tags($pic_req) . "',`how_to_know`='" . strip_tags($cus_how_know) . "',`loan_count`='" . strip_tags($cus_loan_count) . "',`first_loan_date`='" . strip_tags($cus_frst_loanDate) . "',`travel_with_company`='" . strip_tags($cus_travel_cmpy) . "',`monthly_income`='" . strip_tags($cus_monthly_income) . "',`income_date`='" . strip_tags($income_date) . "',`other_income`='" . strip_tags($cus_other_income) . "',`support_income`='" . strip_tags($cus_support_income) . "',`commitment`='" . strip_tags($cus_Commitment) . "',`monthly_due_capacity`='" . strip_tags($cus_monDue_capacity) . "',`loan_limit`='" . strip_tags($cus_loan_limit) . "',`about_customer`='" . strip_tags($about_cus) . "',`residential_type`='" . strip_tags($cus_res_type) . "',`residential_details`='" . strip_tags($cus_res_details) . "',`residential_address`='" . strip_tags($cus_res_address) . "',`residential_native_address`='" . strip_tags($cus_res_native) . "',`occupation_info_occ_type`='" . strip_tags($cus_occ_type) . "',`occupation_details`='" . strip_tags($cus_occ_detail) . "',`occupation_income`='" . strip_tags($cus_occ_income) . "',`occupation_address`='" . strip_tags($cus_occ_address) . "',`dow`='" . strip_tags($cus_occ_dow) . "',`abt_occ`='" . strip_tags($cus_occ_abt) . "',`area_confirm_type`='" . strip_tags($area_cnfrm) . "',`area_confirm_state`='" . strip_tags($state) . "',`area_confirm_district`='" . strip_tags($district) . "',`area_confirm_taluk`='" . strip_tags($taluk) . "',`area_confirm_area`='" . strip_tags($area) . "',`area_confirm_subarea`='" . strip_tags($sub_area) . "',`latlong`='" . strip_tags($latlong) . "',`area_group`='" . strip_tags($area_group) . "',`area_line`='" . strip_tags($area_line) . "' WHERE `cus_id`= '" . strip_tags($cus_id) . "' ";
+		$updateCus = "UPDATE `customer_register` SET  `cus_id`='" . strip_tags($cus_id) . "',`customer_name`='" . strip_tags($cus_name) . "',`gender`='" . strip_tags($gender) . "',`dob`='" . strip_tags($dob) . "',`age`='" . strip_tags($age) . "',`blood_group`='" . strip_tags($bloodGroup) . "',`mobile1`='" . strip_tags($mobile1) . "', `mobile2`='" . strip_tags($mobile2) . "',`whatsapp`='" . strip_tags($whatsapp_no) . "',`pic`='" . strip_tags($pic_req) . "', `residential_type`='" . strip_tags($cus_res_type) . "',`residential_details`='" . strip_tags($cus_res_details) . "',`residential_address`='" . strip_tags($cus_res_address) . "',`residential_native_address`='" . strip_tags($cus_res_native) . "',`occupation_info_occ_type`='" . strip_tags($cus_occ_type) . "',`occupation_details`='" . strip_tags($cus_occ_detail) . "',`occupation_income`='" . strip_tags($cus_occ_income) . "',`occupation_address`='" . strip_tags($cus_occ_address) . "',`dow`='" . strip_tags($cus_occ_dow) . "',`abt_occ`='" . strip_tags($cus_occ_abt) . "',`area_confirm_type`='" . strip_tags($area_cnfrm) . "',`area_confirm_state`='" . strip_tags($state) . "',`area_confirm_district`='" . strip_tags($district) . "',`area_confirm_taluk`='" . strip_tags($taluk) . "',`area_confirm_area`='" . strip_tags($area) . "',`area_confirm_subarea`='" . strip_tags($sub_area) . "',`latlong`='" . strip_tags($latlong) . "',`area_group`='" . strip_tags($area_group) . "',`area_line`='" . strip_tags($area_line) . "' WHERE `cus_id`= '" . strip_tags($cus_id) . "' ";
 		$insresult = $mysqli->query($updateCus) or die("Error " . $mysqli->error);
 
 		//To update customer profile of present loans for the customer
@@ -5259,7 +5258,7 @@ class admin
 	public function getCustomerProfile($mysqli, $req_id)
 	{
 
-		$qry = $mysqli->query("SELECT cp.*,cr.how_to_know,cr.loan_count,cr.first_loan_date,cr.travel_with_company,cr.monthly_income,cr.income_date,cr.other_income,cr.support_income,cr.commitment,cr.monthly_due_capacity,cr.loan_limit,cr.about_customer FROM `customer_profile` cp  LEFT JOIN `customer_register` cr on cp.cus_id = cr.cus_id WHERE cp.req_id='$req_id' ");
+		$qry = $mysqli->query("SELECT cp.* FROM `customer_profile` cp WHERE cp.req_id = '$req_id' ");
 		$detailrecords = array();
 		$i = 0;
 		if ($mysqli->affected_rows > 0) {
@@ -5744,54 +5743,6 @@ class admin
 		if (isset($_POST['loan_cal_id'])) { //To check Whether it is for update 
 			$loan_cal_id = $_POST['loan_cal_id'];
 		}
-		if (isset($_POST['Communitcation_to_cus'])) {
-			$Communitcation_to_cus = $_POST['Communitcation_to_cus'];
-		}
-
-		$verify_audio ='';
-		if (!empty($_FILES['verification_audio'])) {
-			
-			$filesArr3 = $_FILES['verification_audio'];
-			$uploadDir = "uploads/verification/verifyInfo_audio/";
-
-			foreach ($filesArr3['name'] as $key => $val) {
-
-				$fileName = basename($filesArr3['name'][$key]);
-				$fileType = pathinfo($fileName, PATHINFO_EXTENSION); //get the file extention
-
-				$uniqueFileName = uniqid() . '.' . $fileType;
-
-				//this loop will continue until it generates a unique file name
-				while (file_exists($uploadDir . $uniqueFileName)) {
-					$uniqueFileName = uniqid() . '.' . $fileType;
-				}
-
-				if (
-					move_uploaded_file(
-						$filesArr3['tmp_name'][$key],
-						$uploadDir . $uniqueFileName
-					)
-				) {
-					$verify_audio .= $uniqueFileName . ',';
-				}
-			}
-		}
-
-		$verify_audio = implode(',', array_filter([
-			rtrim($verify_audio, ','),
-			trim($_POST['verification_audio_upd'] ?? '', ',')
-		]));
-
-		if (isset($_POST['verifyPerson'])) {
-			$verifyPerson = $_POST['verifyPerson'];
-		}
-		if (isset($_POST['verification_location'])) {
-			$verification_location = $_POST['verification_location'];
-		}
-		if (isset($_POST['verify_remark'])) {
-			$verify_remark = $_POST['verify_remark'];
-		}
-
 
 		if ($loan_cal_id > 0 and $loan_cal_id != '') {
 			$mysqli->query("UPDATE verification_loan_calculation SET cus_id_loan = '" . strip_tags($cus_id_loan) . "', cus_name_loan = '" . strip_tags($cus_name_loan) . "', 
@@ -5805,8 +5756,7 @@ class admin
 				tot_amt_cal = '" . strip_tags($tot_amt_cal) . "', due_amt_cal = '" . strip_tags($due_amt_cal) . "', doc_charge_cal = '" . strip_tags($doc_charge_cal) . "', 
 				proc_fee_cal = '" . strip_tags($proc_fee_cal) . "', net_cash_cal = '" . strip_tags($net_cash_cal) . "', due_start_from = '" . strip_tags($due_start_from) . "', 
 				maturity_month = '" . strip_tags($maturity_month) . "', collection_method = '" . strip_tags($collection_method) . "',
-				`communication`='" . strip_tags($Communitcation_to_cus) . "',`com_audio`='" . strip_tags($verify_audio) . "',`verification_person`='" . strip_tags($verifyPerson) . "',`verification_location`='" . strip_tags($verification_location) . "',
-				`verify_remark`='" . strip_tags($verify_remark) . "',cus_status = 12, update_login_id = $userid, 
+				cus_status = 12, update_login_id = $userid, 
 				update_date = current_timestamp() WHERE req_id = $req_id ");
 
 			$mysqli->query("DELETE FROM verif_loan_cal_category where req_id = '" . strip_tags($req_id) . "' and loan_cal_id='" . strip_tags($loan_cal_id) . "'");
@@ -5823,7 +5773,7 @@ class admin
 				$mysqli->query("INSERT INTO verification_loan_calculation (`req_id`, `cus_id_loan`, `cus_name_loan`,`cus_data_loan`, `mobile_loan`, `pic_loan`, `loan_category`, `sub_category`,
 				`tot_value`, `ad_amt`, `loan_amt`, `profit_type`, `due_method_calc`, `due_type`, `profit_method`, `calc_method`, `due_method_scheme`,`profit_method_scheme`, `day_scheme`, `scheme_name`, 
 				`int_rate`, `due_period`, `doc_charge`, `proc_fee`, `loan_amt_cal`, `principal_amt_cal`, `int_amt_cal`, `tot_amt_cal`, `due_amt_cal`, `doc_charge_cal`, `proc_fee_cal`, `net_cash_cal`,
-				`due_start_from`, `maturity_month`, `collection_method`,  `communication`, `com_audio`, `verification_person`, `verification_location`,`verify_remark`, `cus_status`, `insert_login_id`,`create_date`) 
+				`due_start_from`, `maturity_month`, `collection_method`,   `cus_status`, `insert_login_id`,`create_date`) 
 				VALUES ('" . strip_tags($req_id) . "', '" . strip_tags($cus_id_loan) . "', 
 				'" . strip_tags($cus_name_loan) . "', '" . strip_tags($cus_data_loan) . "','" . strip_tags($mobile_loan) . "', '" . strip_tags($pic_loan) . "', '" . strip_tags($loan_category) . "', 
 				'" . strip_tags($sub_category) . "', '" . strip_tags($tot_value) . "', '" . strip_tags($ad_amt) . "', '" . strip_tags($loan_amt) . "', '" . strip_tags($profit_type) . "', 
@@ -5831,8 +5781,7 @@ class admin
 				'" . strip_tags($scheme_profit_method) . "','" . strip_tags($day_scheme) . "', '" . strip_tags($scheme_name) . "', '" . strip_tags($int_rate) . "', '" . strip_tags($due_period) . "', '" . strip_tags($doc_charge) . "', 
 				'" . strip_tags($proc_fee) . "', '" . strip_tags($loan_amt_cal) . "', '" . strip_tags($principal_amt_cal) . "', '" . strip_tags($int_amt_cal) . "', '" . strip_tags($tot_amt_cal) . "', 
 				'" . strip_tags($due_amt_cal) . "', '" . strip_tags($doc_charge_cal) . "', '" . strip_tags($proc_fee_cal) . "', '" . strip_tags($net_cash_cal) . "', '" . strip_tags($due_start_from) . "', 
-				'" . strip_tags($maturity_month) . "', '" . strip_tags($collection_method) . "',
-				'" . strip_tags($Communitcation_to_cus) . "','" . strip_tags($verify_audio) . "','" . strip_tags($verifyPerson) . "','" . strip_tags($verification_location) . "','" . strip_tags($verify_remark) . "', 12, $userid, current_timestamp()) ");
+				'" . strip_tags($maturity_month) . "', '" . strip_tags($collection_method) . "', 12, $userid, current_timestamp()) ");
 				$loan_cal_id = $mysqli->insert_id;
 
 				for ($i = 0; $i < sizeof($category_info); $i++) {
@@ -5905,11 +5854,6 @@ class admin
 				$detailrecords['due_start_from'] = $row['due_start_from'];
 				$detailrecords['maturity_month'] = $row['maturity_month'];
 				$detailrecords['collection_method'] = $row['collection_method'];
-				$detailrecords['communication'] = $row['communication'];
-				$detailrecords['com_audio'] = $row['com_audio'];
-				$detailrecords['verification_person'] = $row['verification_person'];
-				$detailrecords['verification_location'] = $row['verification_location'];
-				$detailrecords['verify_remark'] = $row['verify_remark'];
 				$detailrecords['cus_status'] = $row['cus_status'];
 			}
 		}
@@ -5939,7 +5883,7 @@ class admin
 	public function getAcknowlegeCustomerProfile($mysqli, $req_id)
 	{
 
-		$qry = $mysqli->query("SELECT cp.*,cr.how_to_know,cr.loan_count,cr.first_loan_date,cr.travel_with_company,cr.monthly_income,cr.income_date,cr.other_income,cr.support_income,cr.commitment,cr.monthly_due_capacity,cr.loan_limit,cr.about_customer FROM `acknowlegement_customer_profile` cp  LEFT JOIN `customer_register` cr on cp.cus_id = cr.cus_id WHERE cp.req_id='$req_id' ");
+		$qry = $mysqli->query("SELECT cp.* FROM `acknowlegement_customer_profile` cp WHERE cp.req_id = '$req_id' ");
 		$detailrecords = array();
 		$i = 0;
 		if ($mysqli->affected_rows > 0) {
@@ -6728,11 +6672,6 @@ class admin
 				$detailrecords['due_start_from'] = $row['due_start_from'];
 				$detailrecords['maturity_month'] = $row['maturity_month'];
 				$detailrecords['collection_method'] = $row['collection_method'];
-				$detailrecords['communication'] = $row['communication'];
-				$detailrecords['com_audio'] = $row['com_audio'];
-				$detailrecords['verification_person'] = $row['verification_person'];
-				$detailrecords['verification_location'] = $row['verification_location'];
-				$detailrecords['verify_remark'] = $row['verify_remark'];
 				$detailrecords['cus_status'] = $row['cus_status'];
 
 				$collection_infoQry = $mysqli->query("SELECT collection_info from loan_calculation where sub_category = '" . $row['sub_category'] . "' ");
@@ -7486,18 +7425,6 @@ class admin
 				$detailrecords['occupation_type'] = $row['occupation_type'];
 				$detailrecords['occupation'] = $row['occupation'];
 				$detailrecords['cus_pic'] = $row['pic'];
-				$detailrecords['how_to_know'] = $row['how_to_know'];
-				$detailrecords['loan_count'] = $row['loan_count'];
-				$detailrecords['first_loan_date'] = $row['first_loan_date'];
-				$detailrecords['travel_with_company'] = $row['travel_with_company'];
-				$detailrecords['monthly_income'] = $row['monthly_income'];
-				$detailrecords['income_date'] = $row['income_date'];
-				$detailrecords['other_income'] = $row['other_income'];
-				$detailrecords['support_income'] = $row['support_income'];
-				$detailrecords['commitment'] = $row['commitment'];
-				$detailrecords['monthly_due_capacity'] = $row['monthly_due_capacity'];
-				$detailrecords['loan_limit'] = $row['loan_limit'];
-				$detailrecords['about_customer'] = $row['about_customer'];
 				$detailrecords['dow'] = $row['dow'];
 				$detailrecords['abt_occ'] = $row['abt_occ'];
 				$detailrecords['reminder_call'] = $row['reminder_call'];
@@ -7569,6 +7496,29 @@ class admin
 		}
 		return $detailrecords;
 	}
+	function getCustomerSummary($mysqli, $cus_id)
+	{
+		$qry = $mysqli->query("SELECT how_to_know, loan_count, first_loan_date, travel_with_company, monthly_income, income_date, other_income, support_income, commitment, monthly_due_capacity, loan_limit, about_customer FROM customer_profile WHERE cus_id = $cus_id ORDER BY id DESC LIMIT 1");
+		$detailrecords = [];
+		if ($mysqli->affected_rows > 0) {
+			while ($row = $qry->fetch_assoc()) {
+				$detailrecords['how_to_know'] = $row['how_to_know'];
+				$detailrecords['loan_count'] = $row['loan_count'];
+				$detailrecords['first_loan_date'] = $row['first_loan_date'];
+				$detailrecords['travel_with_company'] = $row['travel_with_company'];
+				$detailrecords['monthly_income'] = $row['monthly_income'];
+				$detailrecords['income_date'] = $row['income_date'];
+				$detailrecords['other_income'] = $row['other_income'];
+				$detailrecords['support_income'] = $row['support_income'];
+				$detailrecords['commitment'] = $row['commitment'];
+				$detailrecords['monthly_due_capacity'] = $row['monthly_due_capacity'];
+				$detailrecords['loan_limit'] = $row['loan_limit'];
+				$detailrecords['about_customer'] = $row['about_customer'];
+			}
+		}
+		return $detailrecords;
+	}
+
 	// Get Documentation Info.
 	public function getDocumentDetails($mysqli, $cus_id)
 	{
@@ -8373,7 +8323,7 @@ class admin
 		$grantorupdate = "UPDATE customer_profile cp JOIN in_issue ii ON cp.req_id = ii.req_id JOIN acknowlegement_customer_profile ackp ON ackp.req_id = ii.req_id SET cp.`guarentor_name` = '$guarentor_name', cp.`guarentor_relation` = '$guarentor_relation', cp.`guarentor_photo` = '$guarentor_pic', ackp.`guarentor_name` = '$guarentor_name', ackp.`guarentor_relation` = '$guarentor_relation', ackp.`guarentor_photo` = '$guarentor_pic' WHERE ii.loan_id = '$loan_id'; ";
 		$insresult = $mysqli->query($grantorupdate) or die("Error " . $mysqli->error);
 
-		$updateCus = "UPDATE `customer_register` SET  `cus_id` = '$cus_id', `customer_name` = '$cus_name', `gender` = '$gender', `dob` = '$dob', `age` = '$age', `state` = '$state', `district` = '$district', `taluk` = '$taluk', `area` = '$area', `sub_area` = '$sub_area', `address` = '$cus_address', `mobile1` = '$mobile1',  `mobile2` = '$mobile2',  `whatsapp`  =  '$whatsapp_no',  `father_name` = '$father_name', `mother_name` = '$mother_name', `marital` = '$marital', `spouse` = '$spouse_name', `occupation_type` = '$occupation_type', `occupation` = '$occupation', `pic`  =  '$cus_pic',  `how_to_know` = '$cus_how_know', `loan_count` = '$cus_loan_count', `first_loan_date` = '$cus_frst_loanDate', `travel_with_company` = '$cus_travel_cmpy', `monthly_income` = '$cus_monthly_income', `income_date` = '$income_date',`other_income` = '$cus_other_income', `support_income` = '$cus_support_income', `commitment` = '$cus_Commitment', `monthly_due_capacity` = '$cus_monDue_capacity', `loan_limit` = '$cus_loan_limit', `about_customer` = '$about_cus', `residential_type` = '$cus_res_type', `residential_details` = '$cus_res_details', `residential_address` = '$cus_res_address', `residential_native_address` = '$cus_res_native', `occupation_info_occ_type` = '$cus_occ_type', `occupation_details` = '$cus_occ_detail', `occupation_income` = '$cus_occ_income', `occupation_address` = '$cus_occ_address', `dow` = '$cus_occ_dow', `abt_occ` = '$cus_occ_abt', `reminder_call` = '$reminder_call', `mark_as_spam` = '$mark_as_spam', `area_confirm_type` = '$area_cnfrm', `area_confirm_state` = '$area_state', `area_confirm_district` = '$area_district', `area_confirm_taluk` = '$area_taluk', `area_confirm_area` = '$area_confirm', `area_confirm_subarea` = '$area_sub_area', `latlong` = '$latlong', `area_group` = '$area_group', `area_line` = '$area_line' WHERE `cus_id` = '$cus_id' ";
+		$updateCus = "UPDATE `customer_register` SET  `cus_id` = '$cus_id', `customer_name` = '$cus_name', `gender` = '$gender', `dob` = '$dob', `age` = '$age', `state` = '$state', `district` = '$district', `taluk` = '$taluk', `area` = '$area', `sub_area` = '$sub_area', `address` = '$cus_address', `mobile1` = '$mobile1',  `mobile2` = '$mobile2',  `whatsapp`  =  '$whatsapp_no',  `father_name` = '$father_name', `mother_name` = '$mother_name', `marital` = '$marital', `spouse` = '$spouse_name', `occupation_type` = '$occupation_type', `occupation` = '$occupation', `pic`  =  '$cus_pic', `residential_type` = '$cus_res_type', `residential_details` = '$cus_res_details', `residential_address` = '$cus_res_address', `residential_native_address` = '$cus_res_native', `occupation_info_occ_type` = '$cus_occ_type', `occupation_details` = '$cus_occ_detail', `occupation_income` = '$cus_occ_income', `occupation_address` = '$cus_occ_address', `dow` = '$cus_occ_dow', `abt_occ` = '$cus_occ_abt', `reminder_call` = '$reminder_call', `mark_as_spam` = '$mark_as_spam', `area_confirm_type` = '$area_cnfrm', `area_confirm_state` = '$area_state', `area_confirm_district` = '$area_district', `area_confirm_taluk` = '$area_taluk', `area_confirm_area` = '$area_confirm', `area_confirm_subarea` = '$area_sub_area', `latlong` = '$latlong', `area_group` = '$area_group', `area_line` = '$area_line' WHERE `cus_id` = '$cus_id' ";
 		$insresult = $mysqli->query($updateCus) or die("Error " . $mysqli->error);
 
 		$req_id_array = [];
@@ -8386,11 +8336,11 @@ class admin
 		}
 
 		if (!empty($req_id_array)) {
-			$cusUpd = "UPDATE `customer_profile` SET `cus_id` = '$cus_id', `cus_name` = '$cus_name', `gender` = '$gender', `dob` = '$dob', `age` = '$age', `whatsapp` = '$whatsapp_no', `cus_pic` = '$cus_pic', `residential_type` = '$cus_res_type', `residential_details` = '$cus_res_details', `residential_address` = '$cus_res_address', `residential_native_address` = '$cus_res_native', `occupation_type` = '$cus_occ_type', `occupation_details` = '$cus_occ_detail', `occupation_income` = '$cus_occ_income', `occupation_address` = '$cus_occ_address', `dow` = '$cus_occ_dow', `abt_occ` = '$cus_occ_abt', `area_confirm_type` = '$area_cnfrm', `area_confirm_state` = '$area_state', `area_confirm_district` = '$area_district', `area_confirm_taluk` = '$area_taluk', `area_confirm_area` = '$area_confirm', `area_confirm_subarea` = '$area_sub_area', `latlong` = '$latlong', `area_group` = '$area_group', `area_line` = '$area_line', `update_login_id` = '$userid', `updated_date` = NOW() WHERE req_id IN (" . implode(",", $req_id_array) . " ) ";
+			$cusUpd = "UPDATE `customer_profile` SET `cus_id` = '$cus_id', `cus_name` = '$cus_name', `gender` = '$gender', `dob` = '$dob', `age` = '$age', `whatsapp` = '$whatsapp_no', `cus_pic` = '$cus_pic', `residential_type` = '$cus_res_type', `residential_details` = '$cus_res_details', `residential_address` = '$cus_res_address', `residential_native_address` = '$cus_res_native', `occupation_type` = '$cus_occ_type', `occupation_details` = '$cus_occ_detail', `occupation_income` = '$cus_occ_income', `occupation_address` = '$cus_occ_address', `dow` = '$cus_occ_dow', `abt_occ` = '$cus_occ_abt', `area_confirm_type` = '$area_cnfrm', `area_confirm_state` = '$area_state', `area_confirm_district` = '$area_district', `area_confirm_taluk` = '$area_taluk', `area_confirm_area` = '$area_confirm', `area_confirm_subarea` = '$area_sub_area', `latlong` = '$latlong', `area_group` = '$area_group', `area_line` = '$area_line', `how_to_know` = '$cus_how_know', `loan_count` = '$cus_loan_count', `first_loan_date` = '$cus_frst_loanDate', `travel_with_company` = '$cus_travel_cmpy', `monthly_income` = '$cus_monthly_income', `income_date` = '$income_date',`other_income` = '$cus_other_income', `support_income` = '$cus_support_income', `commitment` = '$cus_Commitment', `monthly_due_capacity` = '$cus_monDue_capacity', `loan_limit` = '$cus_loan_limit', `about_customer` = '$about_cus', `update_login_id` = '$userid', `updated_date` = NOW() WHERE req_id IN (" . implode(",", $req_id_array) . " ) ";
 			$updateCus = $mysqli->query($cusUpd) or die("Error " . $mysqli->error);
 
 
-			$updateACkCus = "UPDATE `acknowlegement_customer_profile` SET `cus_id` = '$cus_id', `cus_name` = '$cus_name', `gender` = '$gender', `dob` = '$dob', `age` = '$age', `whatsapp` = '$whatsapp_no', `cus_pic` = '$cus_pic', `residential_type` = '$cus_res_type', `residential_details` = '$cus_res_details', `residential_address` = '$cus_res_address', `residential_native_address` = '$cus_res_native', `occupation_type` = '$cus_occ_type', `occupation_details` = '$cus_occ_detail', `occupation_income` = '$cus_occ_income', `occupation_address` = '$cus_occ_address', `dow` = '$cus_occ_dow', `abt_occ` = '$cus_occ_abt', `area_confirm_type` = '$area_cnfrm', `area_confirm_state` = '$area_state', `area_confirm_district` = '$area_district', `area_confirm_taluk` = '$area_taluk', `area_confirm_area` = '$area_confirm', `area_confirm_subarea` = '$area_sub_area', `latlong` = '$latlong', `area_group` = '$area_group', `area_line` = '$area_line', `update_login_id` = '$userid', `updated_date` = NOW() WHERE req_id IN (" . implode(",", $req_id_array) . " ) ";
+			$updateACkCus = "UPDATE `acknowlegement_customer_profile` SET `cus_id` = '$cus_id', `cus_name` = '$cus_name', `gender` = '$gender', `dob` = '$dob', `age` = '$age', `whatsapp` = '$whatsapp_no', `cus_pic` = '$cus_pic', `residential_type` = '$cus_res_type', `residential_details` = '$cus_res_details', `residential_address` = '$cus_res_address', `residential_native_address` = '$cus_res_native', `occupation_type` = '$cus_occ_type', `occupation_details` = '$cus_occ_detail', `occupation_income` = '$cus_occ_income', `occupation_address` = '$cus_occ_address', `dow` = '$cus_occ_dow', `abt_occ` = '$cus_occ_abt', `area_confirm_type` = '$area_cnfrm', `area_confirm_state` = '$area_state', `area_confirm_district` = '$area_district', `area_confirm_taluk` = '$area_taluk', `area_confirm_area` = '$area_confirm', `area_confirm_subarea` = '$area_sub_area', `latlong` = '$latlong', `area_group` = '$area_group', `area_line` = '$area_line', `how_to_know` = '$cus_how_know', `loan_count` = '$cus_loan_count', `first_loan_date` = '$cus_frst_loanDate', `travel_with_company` = '$cus_travel_cmpy', `monthly_income` = '$cus_monthly_income', `income_date` = '$income_date',`other_income` = '$cus_other_income', `support_income` = '$cus_support_income', `commitment` = '$cus_Commitment', `monthly_due_capacity` = '$cus_monDue_capacity', `loan_limit` = '$cus_loan_limit', `about_customer` = '$about_cus', `update_login_id` = '$userid', `updated_date` = NOW() WHERE req_id IN (" . implode(",", $req_id_array) . " ) ";
 			$insresult = $mysqli->query($updateACkCus) or die("Error " . $mysqli->error);
 		}
 	}

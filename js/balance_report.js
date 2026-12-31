@@ -5,6 +5,7 @@ const loanCategory = new Choices('#loan_category', {
 });
 
 $(document).ready(function () {
+
     //Balance Report Table
     $('#reset_btn').click(function () {
         let reportType = $('#report_type').val();
@@ -32,7 +33,8 @@ $(document).ready(function () {
         }
 
         balanceReportTable(url, tid, colArr);
-    })
+    });
+
     $('#download_btn').click(function () {
         const to_date = $('#to_date').val();
         const reportType = $('#report_type').val();
@@ -112,8 +114,7 @@ function balanceReportTable(url, tid, columnsToSum) {
         'ajax': {
             'url': url,
             'data': function (data) {
-                var search = $('input[type=search]').val();
-                data.search = search;
+                data.search = $('#search').val();
                 data.to_date = $('#to_date').val();
                 data.loan_cat = $('#loan_category').val();
             }
@@ -175,6 +176,7 @@ function balanceReportTable(url, tid, columnsToSum) {
     // Pass the table variable to the initColVisFeatures function
     initColVisFeatures(table, 'tid');
 }
+
 function getloancategorylist() {
     $.ajax({
         url: 'loancategoryFile/ajaxGetLoanCategory.php',
